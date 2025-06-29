@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share Your Ride</title>
+  <style>
+    .shareridemain {
+      width: 100%;
+      height: 60vh;
+      align-items: center;
+      justify-content: center;
+      background-image: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.8),
+          rgba(0, 0, 0, 0.2)
+        ),
+        url('images/ridebg1.jpg');
+      background-size: cover;
+      background-position: bottom;
+      display: flex;
+      color: #fff;
+      font-size: 20px;
+    }
+    .shareridecontantsecton {
+      width: 100%;
+      height: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shareridecenter {
+      width: 90%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .shareridetop {
+      height: 15vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .shareridesecond {
+      height: 11vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 500;
+      color: #555;
+    }
+    .sharerideboxes {
+      display: flex;
+      align-items: end;
+      height: 70vh;
+      justify-content: space-between;
+    }
+    .shareridebox2 {
+      height: 57vh;
+      flex-direction: column;
+      width: 260px;
+      background-color: #252525;
+      cursor: pointer;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shareridebox1 {
+      height: 57vh;
+      flex-direction: column;
+      width: 260px;
+      background-color: #909090;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .shareridebox1icon {
+      font-size: 100px;
+      color: #fff;
+      text-align: center;
+    }
+    .shareridebox1text {
+      font-weight: 500;
+      color: #fff;
+      text-align: center;
+    }
+    .shareridebox3 {
+      width: 450px;
+      height: 57vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .shareridebox3row1 {
+      height: 13vh;
+      display: flex;
+      align-items: center;
+    }
+    .shareridebox3icon {
+      width: 75px;
+      height: 65px;
+      font-size: 30px;
+      border-radius: 40px 40px 40px 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #555;
+      color: #fff;
+    }
+    .shareridebox3text {
+      padding-left: 20px;
+      font-weight: 500;
+    }
+    .shareridebox3input {
+      display: flex;
+      width: 100%;
+      height: 20vh;
+      align-items: center;
+    }
+    .shareridebox3input input {
+      width: 300px;
+      height: 8vh;
+      border-radius: 30px;
+      box-shadow: -1px 3px 4px rgba(0, 0, 0, 0.3);
+      outline: none;
+      border: none;
+      padding-left: 30px;
+    }
+    .shareridebox3recentdiv{
+        width: 75%;
+        height: 6vh;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .shareridebox3recent{
+        font-weight: 600;
+        font-size: 18px;
+    }
+    .shareridebox3all{
+        font-size: 14px;
+        font-weight: 600;
+        color: #5c5656;
+        text-decoration: underline;
+        cursor:pointer;
+    }
+    .shareridebox3places{
+        width: 100%;
+        height: 10vh;
+        display: flex;
+        align-items: center;
+    }
+    .sharerideplace1{
+        width: 60px;
+        cursor: pointer;
+        font-weight: 600;
+        color: #5c5656;
+        border-radius: 5px;
+        padding: 2px 6px;
+        margin-right: 4px;
+        transition: background 0.2s;
+    }
+    .sharerideplace1.selected { background: #277b52de; color: #fff; }
+    .channel-popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .channel-popup-container {
+      background-color: white;
+      padding: 25px;
+      border-radius: 8px;
+      width: 400px;
+      max-width: 90%;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .channel-popup-heading {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: #212529;
+      font-size: 1.5rem;
+    }
+    .channel-popup-input, .channel-popup-desc {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 5px;
+      border: 1px solid #ced4da;
+      border-radius: 4px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      outline: none;
+    }
+    .channel-popup-desc {
+      min-height: 40px;
+      resize: vertical;
+    }
+    .channel-input-error {
+      border: 1px solid #e74c3c;
+    }
+    .channel-error-message {
+      color: #e74c3c;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .channel-button-container {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .channel-cancel-button, .channel-create-button, .channel-delete-button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .channel-cancel-button {
+      background: #eee;
+      color: #333;
+    }
+    .channel-cancel-button:hover {
+      background: #ddd;
+    }
+    .channel-create-button {
+      background: #1c3b35;
+      color: #fff;
+    }
+    .channel-create-button:hover {
+      background: #277b52de;
+    }
+    .channel-delete-button {
+      background: #e74c3c;
+      color: #fff;
+    }
+    .channel-delete-button:hover {
+      background: #c0392b;
+    }
+    .channel-search-container {
+      margin-bottom: 10px;
+    }
+    .channel-search-input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ced4da;
+      font-size: 1rem;
+      outline: none;
+    }
+    .channel-list-container {
+      max-height: 120px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+    .channel-list-item {
+      padding: 8px 0;
+      cursor: pointer;
+      border-bottom: 1px solid #eee;
+      color: #333;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    .channel-list-item.selected {
+      background: #277b52de;
+      color: #fff;
+    }
+    .channel-list-item .channel-desc {
+      display: block;
+      font-size: 12px;
+      color: #888;
+      margin-top: 2px;
+    }
+    .channel-list-item .delete-btn {
+      float: right;
+      color: #e74c3c;
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    .channel-list-item .delete-btn:hover {
+      color: #c0392b;
+    }
+    .channel-no-results {
+      color: #888;
+      font-size: 14px;
+      text-align: center;
+      margin: 10px 0;
+    }
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #333;
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 6px;
+      font-size: 16px;
+      opacity: 0.95;
+      z-index: 9999;
+      animation: toastIn 0.3s;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 0.95; transform: translateY(0); }
+    }
+    .clear-search-btn {
+      margin-left: 10px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: none;
+      background: #eee;
+      color: #333;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .clear-search-btn:hover {
+      background: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="shareridemain">
+    <h1>Share Your Ride</h1>
+  </div>
+  <div class="shareridecontantsecton">
+    <div class="shareridecenter">
+      <div class="shareridetop">
+        <h1>Share Your Ride With Others</h1>
+      </div>
+      <div class="shareridesecond">
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit.
+          Praesentium nostrum laborum ullam, <br /> rem eaque facere quia
+          veniam. Sunt, commodi placeat!
+        </p>
+      </div>
+      <div class="sharerideboxes">
+        <!-- Create Channel Box -->
+        <div class="shareridebox1" id="createChannelBox">
+          <div class="shareridebox1icon">💬</div>
+          <div class="shareridebox1text">
+            <p>Create a Channel</p>
+          </div>
+        </div>
+        <!-- Join Channel Box -->
+        <div class="shareridebox2" id="joinChannelBox">
+          <div class="shareridebox1icon">👤</div>
+          <div class="shareridebox1text">
+            <p>Join a Channel</p>
+          </div>
+        </div>
+        <!-- Find Channel Box -->
+        <div class="shareridebox3">
+          <div class="shareridebox3row1">
+            <div class="shareridebox3icon">🔍</div>
+            <div class="shareridebox3text">
+              <p>Find Channel</p>
+            </div>
+          </div>
+          <div class="shareridebox3input">
+            <input type="text" placeholder="Search a Channel" id="findChannelInput" />
+            <button class="clear-search-btn" id="clearSearchBtn" title="Clear Search">✖</button>
+          </div>
+          <div class="shareridebox3recentdiv">
+            <div class="shareridebox3recent">
+              <p>Recent</p>
+            </div>
+            <div class="shareridebox3all" id="seeAllBtn">
+              <p>See All</p>
+            </div>
+          </div>
+          <div class="shareridebox3places" id="findChannelList">
+            <!-- Dynamic -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Popups -->
+  <div id="popupContainer"></div>
+  <div id="toastContainer"></div>
+  <script>
+    // Persistent state
+    function getChannels() {
+      return JSON.parse(localStorage.getItem('channels') || '[]');
+    }
+    function setChannels(chs) {
+      localStorage.setItem('channels', JSON.stringify(chs));
+    }
+    function getRecentChannels() {
+      return JSON.parse(localStorage.getItem('recentChannels') || '[]');
+    }
+    function setRecentChannels(rcs) {
+      localStorage.setItem('recentChannels', JSON.stringify(rcs));
+    }
+    // State
+    let channels = getChannels(); // [{name, desc}]
+    let searchTerm = '';
+    let showCreatePopup = false;
+    let showJoinPopup = false;
+    let showConfirmPopup = false;
+    let selectedChannel = null;
+    let inputError = false;
+    let channelName = '';
+    let channelDesc = '';
+    let selectedFindChannel = null;
+    let recentChannels = getRecentChannels();
+    // DOM Elements
+    const popupContainer = document.getElementById('popupContainer');
+    const toastContainer = document.getElementById('toastContainer');
+    const createChannelBox = document.getElementById('createChannelBox');
+    const joinChannelBox = document.getElementById('joinChannelBox');
+    const findChannelInput = document.getElementById('findChannelInput');
+    const findChannelList = document.getElementById('findChannelList');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const seeAllBtn = document.getElementById('seeAllBtn');
+    // Toast
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = msg;
+      toastContainer.appendChild(toast);
+      setTimeout(() => { toast.remove(); }, 2500);
+    }
+    // Helper: Render Find Channel List
+    function renderFindChannelList() {
+      findChannelList.innerHTML = '';
+      let filtered = channels.filter(c => c.name.toLowerCase().includes(searchTerm.toLowerCase()));
+      if (filtered.length === 0) {
+        findChannelList.innerHTML = '<span style="color:#888;font-size:14px;">No channels found</span>';
+        return;
+      }
+      filtered.forEach(channel => {
+        const div = document.createElement('div');
+        div.className = 'sharerideplace1' + (selectedFindChannel === channel.name ? ' selected' : '');
+        div.textContent = channel.name;
+        div.title = channel.desc || '';
+        div.onclick = () => { selectedFindChannel = channel.name; renderFindChannelList(); showJoinConfirm(channel); };
+        findChannelList.appendChild(div);
+      });
+    }
+    // Helper: Render Recent Channels
+    function renderRecentChannels() {
+      // Only show in the "Recent" section
+      // (already handled by renderFindChannelList, but you can extend this if you want a separate list)
+    }
+    // Create Channel Popup
+    function showCreateChannelPopup() {
+      popupContainer.innerHTML = `
+        <div class="channel-popup-overlay">
+          <div class="channel-popup-container">
+            <h2 class="channel-popup-heading">Create channel</h2>
+            <input type="text" id="popupChannelInput" class="channel-popup-input${inputError ? ' channel-input-error' : ''}" placeholder="Enter channel name" value="${channelName.replace(/"/g, '&quot;')}">
+            <textarea id="popupChannelDesc" class="channel-popup-desc" placeholder="Enter channel description (optional)">${channelDesc.replace(/</g, '&lt;')}</textarea>
+            ${inputError ? '<p class="channel-error-message">Please enter a channel name</p>' : ''}
+            <div class="channel-button-container">
+              <button class="channel-cancel-button" id="popupCancelBtn">Cancel</button>
+              <button class="channel-create-button" id="popupCreateBtn">Create Channel</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('popupChannelInput').focus();
+      document.getElementById('popupCancelBtn').onclick = () => {
+        popupContainer.innerHTML = '';
+        channelName = '';
+        channelDesc = '';
+        inputError = false;
+      };
+      document.getElementById('popupCreateBtn').onclick = () => {
+        const val = document.getElementById('popupChannelInput').value.trim();
+        const desc = document.getElementById('popupChannelDesc').value.trim();
+        if (!val) {
+          inputError = true;
+          channelName = '';
+          showCreateChannelPopup();
+          return;
+        }
+        if (channels.some(c => c.name.toLowerCase() === val.toLowerCase())) {
+          inputError = true;
+          channelName = val;
+          showCreateChannelPopup();
+          showToast('Channel already exists');
+          return;
+        }
+        channels.push({ name: val, desc });
+        setChannels(channels);
+        channelName = '';
+        channelDesc = '';
+        inputError = false;
+        popupContainer.innerHTML = '';
+        renderFindChannelList();
+        showToast('Channel created');
+      };
+      document.getElementById('popupChannelInput').oninput = (e) => {
+        channelName = e.target.value;
+        if (inputError && channelName.trim()) {
+          inputError = false;
+        }
+      };
+      document.getElementById('popupChannelDesc').oninput = (e) => {
+        channelDesc = e.target.value;
+      };
+    }
+    // Join Channel Popup
+    function showJoinChannelPopup() {
+      popupContainer.innerHTML = `
+        <div class="channel-popup-overlay">
+          <div class="channel-popup-container">
+            <h2 class="channel-popup-heading">Join a channel</h2>
+            <div class="channel-search-container">
+              <input type="text" id="popupSearchInput" class="channel-search-input" placeholder="Search channels..." value="${searchTerm.replace(/"/g, '&quot;')}">
+            </div>
+            <div class="channel-list-container" id="popupChannelList">
+              <!-- Dynamic -->
+            </div>
+            <div class="channel-button-container">
+              <button class="channel-cancel-button" id="popupCloseBtn">Close</button>
+            </div>
+          </div>
+        </div>
+      `;
+      const popupSearchInput = document.getElementById('popupSearchInput');
+      const popupChannelList = document.getElementById('popupChannelList');
+      function renderPopupChannelList() {
+        popupChannelList.innerHTML = '';
+        const filtered = channels.filter(c => c.name.toLowerCase().includes(popupSearchInput.value.toLowerCase()));
+        if (filtered.length === 0) {
+          popupChannelList.innerHTML = '<p class="channel-no-results">No channels found</p>';
+          return;
+        }
+        filtered.forEach(channel => {
+          const div = document.createElement('div');
+          div.className = 'channel-list-item' + (selectedFindChannel === channel.name ? ' selected' : '');
+          div.innerHTML = `<span>${channel.name}</span> <span class="channel-desc">${channel.desc ? channel.desc : ''}</span> <button class="delete-btn" title="Delete Channel">🗑️</button>`;
+          div.onclick = (e) => {
+            if (e.target.classList.contains('delete-btn')) {
+              e.stopPropagation();
+              showDeleteChannelPopup(channel);
+            } else {
+              selectedFindChannel = channel.name;
+              renderPopupChannelList();
+              showJoinConfirm(channel);
+            }
+          };
+          popupChannelList.appendChild(div);
+        });
+      }
+      popupSearchInput.oninput = renderPopupChannelList;
+      renderPopupChannelList();
+      document.getElementById('popupCloseBtn').onclick = () => {
+        popupContainer.innerHTML = '';
+      };
+    }
+    // Join Confirm Popup
+    function showJoinConfirm(channel) {
+      selectedChannel = channel;
+      popupContainer.innerHTML = `
+        <div class="channel-popup-overlay">
+          <div class="channel-popup-container">
+            <h2 class="channel-popup-heading">Join ${channel.name}?</h2>
+            <p>${channel.desc ? channel.desc : ''}</p>
+            <p>Are you sure you want to join this group?</p>
+            <div class="channel-button-container">
+              <button class="channel-cancel-button" id="popupNoBtn">No</button>
+              <button class="channel-create-button" id="popupYesBtn">Join Group</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('popupNoBtn').onclick = () => {
+        popupContainer.innerHTML = '';
+      };
+      document.getElementById('popupYesBtn').onclick = () => {
+        popupContainer.innerHTML = '';
+        // Add to recent channels
+        if (!recentChannels.includes(channel.name)) {
+          recentChannels.unshift(channel.name);
+          if (recentChannels.length > 5) recentChannels = recentChannels.slice(0, 5);
+          setRecentChannels(recentChannels);
+        }
+        showToast('Joined channel: ' + channel.name);
+        renderFindChannelList();
+      };
+    }
+    // Delete Channel Popup
+    function showDeleteChannelPopup(channel) {
+      popupContainer.innerHTML = `
+        <div class="channel-popup-overlay">
+          <div class="channel-popup-container">
+            <h2 class="channel-popup-heading">Delete ${channel.name}?</h2>
+            <p>Are you sure you want to delete this channel?</p>
+            <div class="channel-button-container">
+              <button class="channel-cancel-button" id="popupNoDelBtn">No</button>
+              <button class="channel-delete-button" id="popupYesDelBtn">Delete</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('popupNoDelBtn').onclick = () => {
+        popupContainer.innerHTML = '';
+      };
+      document.getElementById('popupYesDelBtn').onclick = () => {
+        channels = channels.filter(c => c.name !== channel.name);
+        setChannels(channels);
+        popupContainer.innerHTML = '';
+        showToast('Channel deleted');
+        renderFindChannelList();
+      };
+    }
+    // Event Listeners
+    createChannelBox.onclick = showCreateChannelPopup;
+    joinChannelBox.onclick = showJoinChannelPopup;
+    findChannelInput.oninput = (e) => {
+      searchTerm = e.target.value;
+      renderFindChannelList();
+    };
+    clearSearchBtn.onclick = () => {
+      searchTerm = '';
+      findChannelInput.value = '';
+      renderFindChannelList();
+    };
+    seeAllBtn.onclick = () => {
+      searchTerm = '';
+      findChannelInput.value = '';
+      renderFindChannelList();
+    };
+    // Initial render
+    renderFindChannelList();
+  </script>
+</body>
+</html> 

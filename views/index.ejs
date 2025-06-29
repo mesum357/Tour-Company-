@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/index.css">
+</head>
+<body>
+<%- include("partials/header") %>
+
+<div class="heromain">
+    <div class="hero-contant2">
+      <p id="set-homehero-heading">Its time to go</p>
+      <h1 id="set-homehero-bold">
+        Don't just deam about it,plan it. <br /> Travel.
+      </h1>
+    </div>
+    <div class="hero-calander">
+      <form class="topherocenter" method="GET" action="/search">
+        <div class="topherobox1">
+          <div class="topherobox1text">Location</div>
+          <div class="topherobox1select">
+            <input type="text" name="location" placeholder="Hunza" />
+          </div>
+        </div>
+        <div class="topherobox1">
+          <div class="topherobox1text">Check In | Check Out</div>
+          <div class="topherobox1select">
+            <input type="date" name="checkin" placeholder="Check In" style="margin-right: 5px;" />
+            <input type="date" name="checkout" placeholder="Check Out" />
+          </div>
+        </div>
+        <div class="topherobox1">
+          <div class="topherobox1text">Guest</div>
+          <div class="topherobox1select">
+            <input type="number" name="guests" placeholder="5 person" />
+          </div>
+        </div>
+        <div class="topherobox1button">
+          <button type="submit">Search</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EXPLORE SECTION -->
+
+  <div class="exploremain">
+    <div class="explorecenter">
+      <div class="exploreleft">
+        <img id="set-explore" src="images/explore2.jpg" alt="Explore" />
+      </div>
+      <div class="exploreright">
+        <div class="explorerightcontant">
+          <div class="exploretopcontant1">
+            <p>About Us</p>
+          </div>
+          <div class="exploretopcontant2">
+            <h1>
+              Explore the world <br /> with your firends and <br /> family
+            </h1>
+          </div>
+          <div class="exploretopcontant3">
+            <p>
+              Explore the world with the best people who make every movement
+              special <br />
+              friends and family who turn every journey into a adventure of
+              laughter, <br />
+              love, and memories.
+            </p>
+          </div>
+          <div class="exploreiconsection">
+            <div class="exploreiconbox1">
+              <div class="exploreicon">
+                <span title="Star">&#11088;</span>
+                <div class="explorenumber">12+</div>
+              </div>
+              <div class="exploreExperience">
+                <p>
+                  Years of <br /> Experience
+                </p>
+              </div>
+            </div>
+            <div class="exploreiconbox1">
+              <div class="exploreicon">
+                <span title="Check">&#x2611;&#xFE0F;</span>
+                <div class="explorenumber">15k</div>
+              </div>
+              <div class="exploreExperience">
+                <p>
+                  Successful <br /> Trips
+                </p>
+              </div>
+            </div>
+            <div class="exploreiconbox1">
+              <div class="exploreicon">
+                <span title="Happy">&#128515;</span>
+                <div class="explorenumber">98%</div>
+              </div>
+              <div class="exploreExperience">
+                <p>
+                  Happy <br /> Customers
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="explorebutton">
+            <button>Explore more</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- HOTELS -->
+
+<div class="hotelsmain">
+    <div class="hotelscenter">
+      <div class="firsthotelstopsection">
+        <div class="firsthotelstopleft">
+          <h1>Recommended hotels</h1>
+        </div>
+        <div class="firsthotelstopright">
+          <p>Between soft pillows and stunning views, i found my escape <br /> Because a great hotel turns every
+              trip into a unforgettable journey <br /> no matter how far you roam.
+          </p>
+        </div>
+      </div>
+      <div class="hotelsflters">
+        <div class="hotelsfiltercenter">
+          <div class="hotelsall active-location">Gilgit</div>
+          <div class="hotelsall">Hunza</div>
+          <div class="hotelsall">Karachi</div>
+          <div class="hotelsall">Lahore</div>
+          <div class="hotelsall">KPK</div>
+          <div class="hotelsall">Sost</div>
+          <div class="hotelsall">See all</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <!-- Hotel cards start -->
+        <% if (hotels && hotels.length > 0) { %>
+          <% hotels.forEach(function(hotel) { %>
+            <div class="firsthotelsitem">
+              <div class="firstcarimage">
+                <img id="set-carimage" src="<%= hotel.image && hotel.image.startsWith('http') ? hotel.image : 'images/' + hotel.image %>" alt="<%= hotel.location %>" onerror="this.onerror=null;this.src='images/Rectangle 29.png';" />
+              </div>
+              <div class="portfolio-info">
+                <h2 id="set-firstcarname"><%= hotel.name %></h2>
+                <p id="set-firstcarfacilities">AC / Wifi / Dinner</p>
+                <div class="firstcarcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+                <p id="set-firstcarpricelast">PKR <%= hotel.price %> per/person</p>
+                <a href="/hotel/<%= encodeURIComponent(hotel.name) %>/payment" class="book-now-btn">Book Now</a>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div style="grid-column: 1/-1; text-align: center; color: #888; font-size: 1.2em; padding: 40px 0;">No hotels found.</div>
+        <% } %>
+        <!-- Hotel cards end -->
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY US -->
+
+  <div class="whyusmain">
+    <div class="whyuscenter">
+      <div class="whyustop">
+        <h1>Why Choose Us</h1>
+      </div>
+      <div class="whyusdis">
+        <p>
+          Lorem ipsum dolor sit amet,inventore consectetur adipisicing elit.
+          Maxime magni, <br />
+          dolore quibusdam quas eos.
+        </p>
+      </div>
+      <div class="whyuslast">
+        <div class="whyusbox1">
+          <div class="whyusicon" title="Best Guide">&#128506;</div>
+          <div class="whyusbox1name">
+            <p>Best Guide</p>
+          </div>
+          <div class="whyusbox1details">
+            <p>
+              Lorem ipsum, dolor sit amet consectetur adipisicing elit.
+              Aperiam, saepe architecto aliquam officia consequatur incidunt
+            </p>
+          </div>
+        </div>
+        <div class="whyusbox1">
+          <div class="whyusicon" title="Luxury Hotels">&#127970;</div>
+          <div class="whyusbox1name">
+            <p>Luxery Hotels</p>
+          </div>
+          <div class="whyusbox1details">
+            <p>
+              Lorem ipsum, dolor sit amet consectetur adipisicing elit.
+              Aperiam, saepe architecto aliquam officia consequatur incidunt
+            </p>
+          </div>
+        </div>
+        <div class="whyusbox1">
+          <div class="whyusicon" title="24/7 Support">&#127908;</div>
+          <div class="whyusbox1name">
+            <p>24/7 Support</p>
+          </div>
+          <div class="whyusbox1details">
+            <p>
+              Lorem ipsum, dolor sit amet consectetur adipisicing elit.
+              Aperiam, saepe architecto aliquam officia consequatur incidunt
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<!-- RECOMMENDED CARS -->
+
+<div class="carsmain">
+    <div class="carscenter">
+      <div class="carstopsection">
+        <div class="carstopleft">
+          <h1>Recommended Car Rentals</h1>
+        </div>
+        <div class="carstopright">
+          <p>Service you can rely on No Cradit Card Fees Free Cancellation</p>
+        </div>
+      </div>
+      <div class="carsflters">
+        <div class="carsfiltercenter">
+          <div class="carsall active-category">Toyota</div>
+          <div class="carsall">Kia</div>
+          <div class="carsall">Honda</div>
+          <div class="carsall">Landcruser</div>
+          <div class="carsall">MG</div>
+          <div class="carsall">van</div>
+          <div class="carsall">See all</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <% if (cars && cars.length > 0) { %>
+          <% cars.forEach(function(car) { %>
+            <div class="carsitem">
+              <div class="carimage">
+                <img id="set-carimage" src="<%= car.image && car.image.startsWith('http') ? car.image : 'images/' + car.image %>" alt="<%= car.name %>" onerror="this.onerror=null;this.src='images/van1.jpg';" />
+              </div>
+              <div class="portfolio-info">
+                <h2 id="set-carname"><%= car.name %></h2>
+                <p id="set-carfacilities">AC/Wifi/Dinner</p>
+                <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+                <p id="set-carprice">PKR <%= car.price %> per/person</p>
+                <a href="/car/<%= encodeURIComponent(car.name) %>/payment" class="book-now-btn">Book Now</a>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div style="grid-column: 1/-1; text-align: center; color: #888; font-size: 1.2em; padding: 40px 0;">No cars found.</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE TRIP -->
+
+  <div class="sharemain">
+    <div class="sharecenter">
+      <div class="sharesectioncontent">
+        <div class="sharesectiontop">
+          <h1>
+            Explore the world <br /> With your friends and family
+          </h1>
+        </div>
+        <div class="sharesectionbutton">
+          <button>Share your Trip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+
+  <%- include("partials/footer") %>
+
+    <script src="/js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Cars</title>
+  <style>
+    *{
+      margin: 0%;
+      padding: 0%;
+    }
+    .allcarsheromain{
+      width: 100%;
+      height: 100vh;
+      background-image:linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2)), url('../src/images/toyota5.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: end;
+      flex-direction: column;
+    }
+    .allcarshero-contant{
+      width: 100%;
+      height: 55vh;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+    #set-hero-heading{
+      width: 100%;
+      height: 10vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #set-herocar-bold{
+      font-size: 44px;
+    }
+    .allcarshero-calander{
+      width: 100%;
+      height: 30vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .allcarsherocenter{
+      width: 75%;
+      height: 18vh;
+      display: flex;
+      align-items: center;
+      background-color: transparent;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(5px);
+      border-radius: 10px;
+      justify-content: space-around;
+    }
+    .allcarsherobox1{
+      width: 200px ;
+      display: flex;
+      flex-direction: column;
+      height: auto;
+    }
+    .allcarsherobox1text{
+      font-size: 14px;
+      font-weight: 600;
+      height: 5vh;
+      display: flex;
+      align-items: center;
+    }
+    .allcarsherobox1select{
+      height: 10vh;
+      display: flex;
+      align-items: center;
+    }
+    .allcarsherobox1select input{
+      width: 200px;
+      height: 34px;
+      outline: none;
+      border: none;
+      border-radius: 9px;
+      padding-left: 10px;
+    }
+    .allcarsherobox1button{
+      width: 130px;
+      height: 10vh;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+    }
+    .allcarsherobox1button button{
+      width: 120px;
+      border: none;
+      border-radius: 5px;
+      height: 34px;
+      background-color: #3467de;
+      color: #fff;
+      font-weight: 600;
+    }
+    /* Cars section CSS (from cars.css) */
+    .carsmain{
+      width: 100%;
+      height: auto ;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .carscenter{
+      width: 90%;
+      height: auto;
+    }
+    .carstopsection{
+      width: 100%;
+      height: 30vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .carstopleft{
+      font-size: 22px;
+      height: 13vh;
+      display: flex;
+      align-items: center;
+    }
+    .carstopright{
+      font-size: 15px;
+    }
+    .carsflters{
+      width: 100%;
+      height: 20vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .carsfiltercenter{
+      width: 70%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .carsall{
+      width: 100px;
+      cursor: pointer;
+      padding: 8px 12px;
+      transition: all 0.3s ease;
+    }
+    .carsall:hover {
+      color: #277b52de;
+      transition: all 0.3s ease;
+    }
+    .active-category {
+      text-decoration: underline;
+      font-weight: bold;
+      color:#277b52de;
+    }
+    .project-card{
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 30px;
+      padding-bottom: 20px;
+      row-gap: 30px;
+    }
+    .carsitem{
+      width: 350px;
+      height: 75vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 10px;
+      align-items: end;
+      box-shadow:1px 5px 8px rgba(0, 0, 0, 0.3);
+    }
+    .carimage{
+      width: 100%;
+      height: 52vh;
+      background-size: cover;
+      background-position: center;
+    }
+    #set-carimage{
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+    .portfolio-info{
+      width: 97%;
+      height: 20vh;
+      display: flex;
+      flex-direction: column;
+    }
+    #set-carname{
+      height: 7vh;
+      display: flex;
+      align-items: center;
+      font-size: 19px;
+    }
+    #set-carfacilities{
+      height: 4vh;
+      display: flex;
+      align-items: start;
+      font-size: 15px;
+      color: gray;
+      font-weight: 400;
+    }
+    #set-carprice{
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .carcard-rating{
+      font-size: 20px !important;
+    }
+    @media (max-width: 1024px){
+      .carstopleft {
+        font-size: 17px;
+      }
+      .carstopright{
+        font-size: 14px;    
+      }
+      .project-card{
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 20px;
+        padding-bottom: 20px;
+        row-gap: 20px;
+      }
+      .carsitem{
+        width: 285px;
+        height: 70vh;
+        display: flex;
+        flex-direction: column;
+        border-radius: 10px;
+        align-items: end;
+        box-shadow:1px 5px 8px rgba(0, 0, 0, 0.3);
+      }
+      .carimage{
+        height: 47vh;
+      }
+      #set-carname{
+        height: 10vh;
+        font-size: 16px;    
+      }
+      #set-carfacilities{
+        height: 6vh;
+        font-size: 14px;    
+      }
+      .carcard-rating{    
+        font-size: 16px !important;    
+      }
+      #set-carprice{
+        height: 6vh;
+        font-size: 15px;    
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <div class="allcarsheromain">
+    <div class="allcarshero-contant">
+      <p id="set-hero-heading"> Its time to go</p>
+      <h1 id="set-herocar-bold">
+        Don't just deam about it,plan it. <br /> Travel.
+      </h1>
+    </div>
+    <div class="allcarshero-calander">
+      <div class="allcarsherocenter">
+        <div class="allcarsherobox1">
+          <div class="allcarsherobox1text">Location</div>
+          <div class="allcarsherobox1select">
+            <input type="text" placeholder="Hunza" />
+          </div>
+        </div>
+        <div class="allcarsherobox1">
+          <div class="allcarsherobox1text">Check In | Check Out</div>
+          <div class="allcarsherobox1select">
+            <input type="date" placeholder="Check In" style="margin-right: 5px;" />
+            <input type="date" placeholder="Check Out" />
+          </div>
+        </div>
+        <div class="allcarsherobox1">
+          <div class="allcarsherobox1text">Guest</div>
+          <div class="allcarsherobox1select">
+            <input type="number" placeholder="5 person" />
+          </div>
+        </div>
+        <div class="allcarsherobox1button">
+          <button>Search</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cars Section -->
+  <div class="carsmain">
+    <div class="carscenter">
+      <div class="carstopsection">
+        <div class="carstopleft">
+          <h1>Recommended Car Rentals</h1>
+        </div>
+        <div class="carstopright">
+          <p>Service you can rely on No Cradit Card Fees Free Cancellation</p>
+        </div>
+      </div>
+      <div class="carsflters">
+        <div class="carsfiltercenter">
+          <div class="carsall active-category">Toyota</div>
+          <div class="carsall">Kia</div>
+          <div class="carsall">Honda</div>
+          <div class="carsall">Landcruser</div>
+          <div class="carsall">MG</div>
+          <div class="carsall">van</div>
+          <div class="carsall">See all</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <!-- Car cards start (same as cars.html) -->
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/toyota4.jpg" alt="Toyota" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Toyota Corolla Cross</h2>
+            <p id="set-carfacilities">AC / Wifi / Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/toyota5.jpg" alt="Toyota" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Toyota Hilux</h2>
+            <p id="set-carfacilities">AC / Wifi / Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 9000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/van1.jpg" alt="van" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">van classic</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/toyota2.jpeg" alt="Toyota" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Toyota Yaris 5 Door</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+            <p id="set-carprice">PKR 8000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/kia1.jpg" alt="Kia" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">KIA Motors</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda.jpg" alt="Honda" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Honda</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 6000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda1.jpg" alt="Honda" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Honda</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda2.jpg" alt="Honda" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Honda</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/landcruser2.jpeg" alt="Landcruser" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Landcruser</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#9734;&#9734;</div>
+            <p id="set-carprice">PKR 9000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/mgcar1.jpg" alt="MG" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">MG</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <!-- Car cards end -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxury Cars Section -->
+  <div class="carsmain">
+    <div class="carscenter">
+      <div class="carstopsection">
+        <div class="carstopleft">
+          <h1>Luxury Car Rentals</h1>
+        </div>
+        <div class="carstopright">
+          <p>Every road trip start with the right weels - choose comfort,  choose <br />freedom</p>
+        </div>
+      </div>
+      <div class="carsflters">
+        <div class="carsfiltercenter">
+          <div class="carsall active-category">Honda</div>
+          <div class="carsall">Toyota</div>
+          <div class="carsall">Kia</div>
+          <div class="carsall">Landcruser</div>
+          <div class="carsall">MG</div>
+          <div class="carsall">van</div>
+          <div class="carsall">See all</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <!-- Luxury car cards (same as cars) -->
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/toyota4.jpg" alt="Toyota" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Toyota Corolla Cross</h2>
+            <p id="set-carfacilities">AC / Wifi / Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/toyota5.jpg" alt="Toyota" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Toyota Hilux</h2>
+            <p id="set-carfacilities">AC / Wifi / Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 9000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/van1.jpg" alt="van" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">van classic</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/toyota2.jpeg" alt="Toyota" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Toyota Yaris 5 Door</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+            <p id="set-carprice">PKR 8000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/kia1.jpg" alt="Kia" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">KIA Motors</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda.jpg" alt="Honda" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Honda</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 6000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda1.jpg" alt="Honda" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Honda</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda2.jpg" alt="Honda" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Honda</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/landcruser2.jpeg" alt="Landcruser" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Landcruser</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#9734;&#9734;</div>
+            <p id="set-carprice">PKR 9000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/mgcar1.jpg" alt="MG" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">MG</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <!-- Luxury car cards end -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Popular Cars Section -->
+  <div class="carsmain">
+    <div class="carscenter">
+      <div class="carstopsection">
+        <div class="carstopleft">
+          <h1>Popular Car Rentals</h1>
+        </div>
+        <div class="carstopright">
+          <p>Every road trip start with the right weels - choose comfort,  choose <br />freedom</p>
+        </div>
+      </div>
+      <div class="carsflters">
+        <div class="carsfiltercenter">
+          <div class="carsall active-category">Toyota</div>
+          <div class="carsall">Kia</div>
+          <div class="carsall">Honda</div>
+          <div class="carsall">Landcruser</div>
+          <div class="carsall">MG</div>
+          <div class="carsall">van</div>
+          <div class="carsall">See all</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <!-- Popular car cards (same as cars) -->
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/toyota4.jpg" alt="Toyota" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Toyota Corolla Cross</h2>
+            <p id="set-carfacilities">AC / Wifi / Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/toyota5.jpg" alt="Toyota" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Toyota Hilux</h2>
+            <p id="set-carfacilities">AC / Wifi / Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 9000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/van1.jpg" alt="van" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">van classic</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/toyota2.jpeg" alt="Toyota" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Toyota Yaris 5 Door</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+            <p id="set-carprice">PKR 8000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/kia1.jpg" alt="Kia" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">KIA Motors</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda.jpg" alt="Honda" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Honda</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 6000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda1.jpg" alt="Honda" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Honda</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda2.jpg" alt="Honda" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Honda</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/landcruser2.jpeg" alt="Landcruser" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Landcruser</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#9734;&#9734;</div>
+            <p id="set-carprice">PKR 9000 per/person</p>
+          </div>
+        </div>
+        <div class="carsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/mgcar1.jpg" alt="MG" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">MG</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <!-- Popular car cards end -->
+      </div>
+    </div>
+  </div>
+</body>
+</html> 

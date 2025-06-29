@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share Your Ride</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body{
+      margin: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      background: #f7fafd;
+    }
+    html { font-size: 15px; }
+    @media (max-width: 600px) {
+      html { font-size: 13px; }
+      .shareridecenter { padding: 0 4px; }
+      .sharerideboxes { flex-direction: column; gap: 10px; }
+      .shareridebox1, .shareridebox2, .shareridebox3 { max-width: 100%; min-width: 0; height: auto; }
+      .channel-popup-container { max-width: 98vw; padding: 10px 4px 8px 4px; }
+    }
+    .shareridemain { font-size: 1.2em; }
+    .shareridetop { font-size: 1.1em; }
+    .shareridesecond { font-size: 0.98em; }
+    .shareridebox1icon, .shareridebox2icon { font-size: 2em; }
+    .shareridebox1text, .shareridebox2text { font-size: 1em; }
+    .shareridebox3icon { font-size: 1.1em; }
+    .shareridebox3text { font-size: 1em; }
+    .shareridebox3input input { font-size: 0.98em; }
+    .clear-search-btn { font-size: 0.98em; }
+    .sharerideplace1 { font-size: 0.95em; }
+    .channel-popup-heading { font-size: 1.1em; }
+    .channel-popup-input, .channel-popup-desc, .channel-search-input { font-size: 0.98em; }
+    .channel-list-item { font-size: 0.97em; }
+    .channel-no-results { font-size: 0.97em; }
+    .toast { font-size: 0.98em; }
+    /* Add close icon button for popups */
+    .popup-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 1.6em;
+      color: #888;
+      cursor: pointer;
+      z-index: 10;
+      transition: color 0.2s, background 0.2s;
+      padding: 4px;
+      border-radius: 50%;
+    }
+    .popup-close-btn:hover {
+      color: #fff;
+      background: #e74c3c;
+    }
+    .shareridemain {
+      width: 100%;
+      min-height: 32vh;
+      align-items: center;
+      justify-content: center;
+      background-image: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.7),
+          rgba(0, 0, 0, 0.2)
+        ),
+        url('images/ridebg1.jpg');
+      background-size: cover;
+      background-position: bottom;
+      display: flex;
+      color: #fff;
+      font-size: 1.6em;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px #0008;
+      justify-content: center;
+    }
+    .shareridecontantsecton {
+      width: 100%;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7fafd;
+    }
+    .shareridecenter {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .sharerideboxes {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .shareridebox1, .shareridebox2 {
+      flex: 1 1 180px;
+      min-width: 180px;
+      max-width: 260px;
+      height: 220px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px #0001;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+      margin-bottom: 12px;
+      border: 2px solid #e0eafc;
+      position: relative;
+    }
+    .shareridebox1:hover, .shareridebox2:hover {
+      box-shadow: 0 6px 18px #277b52de;
+      transform: translateY(-2px) scale(1.03);
+      border-color: #277b52de;
+    }
+    .shareridebox3 {
+      flex: 2 1 320px;
+      min-width: 220px;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px #0001;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 10px 10px 10px;
+      margin-bottom: 12px;
+      border: 2px solid #e0eafc;
+    }
+    .shareridebox3row1 {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .shareridebox3input {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      margin: 12px 0 6px 0;
+      gap: 8px;
+    }
+    .shareridebox3input input {
+      width: 70%;
+      min-width: 90px;
+      height: 32px;
+      border-radius: 30px;
+      box-shadow: 0 1px 4px #0001;
+      outline: none;
+      border: 1.2px solid #d1e3f3;
+      padding-left: 12px;
+      font-size: 1em;
+      background: #f7fafd;
+      transition: border 0.2s;
+    }
+    .shareridebox3input input:focus {
+      border: 1.2px solid #277b52de;
+      background: #fff;
+    }
+    .clear-search-btn {
+      background: #eee;
+      color: #333;
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .clear-search-btn:hover {
+      background: #277b52de;
+      color: #fff;
+    }
+    .shareridebox3recentdiv{
+        width: 100%;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 4px;
+    }
+    .shareridebox3recent{
+        font-weight: 600;
+        font-size: 1em;
+        color: #1c3b35;
+    }
+    .shareridebox3all{
+        font-size: 0.95em;
+        font-weight: 600;
+        color: #277b52de;
+        text-decoration: underline;
+        cursor:pointer;
+    }
+    .shareridebox3places{
+        width: 100%;
+        min-height: 24px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .sharerideplace1{
+        min-width: 44px;
+        cursor: pointer;
+        font-weight: 600;
+        color: #5c5656;
+        border-radius: 5px;
+        padding: 3px 7px;
+        margin-right: 2px;
+        transition: background 0.2s, color 0.2s;
+        background: #f7fafd;
+        font-size: 0.95em;
+    }
+    .sharerideplace1.selected { background: #277b52de; color: #fff; }
+    /* Popup styles */
+    .channel-popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(44, 62, 80, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .channel-popup-container {
+      background: #fff;
+      padding: 32px 24px 24px 24px;
+      border-radius: 18px;
+      width: 95vw;
+      max-width: 410px;
+      box-shadow: 0 8px 32px rgba(44, 62, 80, 0.18);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .channel-popup-heading {
+      margin-top: 0;
+      margin-bottom: 18px;
+      color: #1c3b35;
+      font-size: 1.35em;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .channel-popup-input, .channel-popup-desc {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border: 1.5px solid #e0eafc;
+      border-radius: 8px;
+      font-size: 1.08em;
+      background: #f7fafd;
+      transition: border 0.2s, background 0.2s;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow-wrap: break-word;
+    }
+    .channel-popup-input:focus, .channel-popup-desc:focus {
+      border: 1.5px solid #277b52de;
+      background: #fff;
+    }
+    .channel-popup-desc {
+      min-height: 38px;
+      resize: vertical;
+    }
+    .channel-input-error {
+      border: 1.5px solid #e74c3c;
+    }
+    .channel-error-message {
+      color: #e74c3c;
+      font-size: 1em;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .channel-button-container {
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .channel-cancel-button, .channel-create-button, .channel-delete-button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.08em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .channel-cancel-button {
+      background: #eee;
+      color: #333;
+    }
+    .channel-cancel-button:hover {
+      background: #ddd;
+    }
+    .channel-create-button {
+      background: linear-gradient(90deg, #277b52de 0%, #1c3b35 100%);
+      color: #fff;
+    }
+    .channel-create-button:hover {
+      background: linear-gradient(90deg, #1c3b35 0%, #277b52de 100%);
+    }
+    .channel-delete-button {
+      background: #e74c3c;
+      color: #fff;
+    }
+    .channel-delete-button:hover {
+      background: #c0392b;
+    }
+    .channel-search-container {
+      margin-bottom: 6px;
+    }
+    .channel-search-input {
+      width: 100%;
+      padding: 7px;
+      border-radius: 4px;
+      border: 1px solid #ced4da;
+      font-size: 1em;
+      outline: none;
+    }
+    .channel-list-container {
+      max-height: 90px;
+      overflow-y: auto;
+      margin-bottom: 8px;
+    }
+    .channel-list-item {
+      padding: 7px 0;
+      cursor: pointer;
+      border-bottom: 1px solid #eee;
+      color: #333;
+      border-radius: 4px;
+      transition: background 0.2s;
+      font-size: 0.98em;
+    }
+    .channel-list-item.selected {
+      background: #277b52de;
+      color: #fff;
+    }
+    .channel-list-item .channel-desc {
+      display: block;
+      font-size: 0.92em;
+      color: #888;
+      margin-top: 2px;
+    }
+    .channel-list-item .delete-btn {
+      float: right;
+      color: #e74c3c;
+      background: none;
+      border: none;
+      font-size: 1em;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .channel-list-item .delete-btn:hover {
+      color: #c0392b;
+    }
+    .channel-no-results {
+      color: #888;
+      font-size: 0.98em;
+      text-align: center;
+      margin: 8px 0;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #333;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 1em;
+      opacity: 0.95;
+      z-index: 9999;
+      animation: toastIn 0.3s;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 0.95; transform: translateY(0); }
+    }
+    @media (max-width: 600px) {
+      .channel-popup-container {
+        max-width: 99vw;
+        padding: 10px 2px 8px 2px;
+        border-radius: 10px;
+      }
+      .channel-popup-heading { font-size: 1.1em; }
+      .channel-popup-input, .channel-popup-desc { font-size: 0.98em; padding: 8px 8px; }
+      .channel-button-container { gap: 8px; }
+      .popup-close-btn { top: 8px; right: 8px; font-size: 1.2em; }
+    }
+  </style>
+</head>
+<body>
+  <%- include('partials/header') %> 
+  <div class="shareridemain">
+    <h1>Share Your Ride</h1>
+  </div>
+  <div class="shareridecontantsecton">
+    <div class="shareridecenter">
+      <div class="shareridetop">
+        <h1>Share Your Ride With Others</h1>
+      </div>
+      <div class="shareridesecond">
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit.
+          Praesentium nostrum laborum ullam, <br /> rem eaque facere quia
+          veniam. Sunt, commodi placeat!
+        </p>
+      </div>
+      <div class="sharerideboxes">
+        <!-- Create Channel Box -->
+        <div class="shareridebox1" id="createChannelBox">
+          <div class="shareridebox1icon"><i class="fa-solid fa-comments"></i></div>
+          <div class="shareridebox1text">
+            <p>Create a Channel</p>
+          </div>
+        </div>
+        <!-- Join Channel Box -->
+        <div class="shareridebox2" id="joinChannelBox">
+          <div class="shareridebox2icon"><i class="fa-solid fa-user-plus"></i></div>
+          <div class="shareridebox1text">
+            <p>Join a Channel</p>
+          </div>
+        </div>
+        <!-- Find Channel Box -->
+        <div class="shareridebox3">
+          <div class="shareridebox3row1">
+            <div class="shareridebox3icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <div class="shareridebox3text">
+              <p>Find Channel</p>
+            </div>
+          </div>
+          <div class="shareridebox3input">
+            <input type="text" placeholder="Search a Channel" id="findChannelInput" />
+            <button class="clear-search-btn" id="clearSearchBtn" title="Clear Search"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="shareridebox3recentdiv">
+            <div class="shareridebox3recent">
+              <p>Recent</p>
+            </div>
+            <div class="shareridebox3all" id="seeAllBtn">
+              <p>See All</p>
+            </div>
+          </div>
+          <div class="shareridebox3places" id="findChannelList">
+            <!-- Dynamic -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Popups -->
+  <div id="popupContainer"></div>
+  <div id="toastContainer"></div>
+
+  <div id="chatWrapper" style="display:none;">
+    <h3 id="chatTitle"></h3>
+    <div id="chatContainer"></div>
+    <input id="msgInput" type="text" placeholder="Type a message" />
+    <button id="sendBtn">Send</button>
+  </div>
+  <script>
+    // Helper: Fetch all channels from backend
+    async function fetchAllChannels() {
+      const res = await fetch('/api/channels');
+      if (!res.ok) return [];
+      return await res.json();
+    }
+    // Helper: Create a channel via backend
+    async function createChannelOnServer(name, desc) {
+      const res = await fetch('/api/channels', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, desc })
+      });
+      if (!res.ok) throw new Error((await res.json()).error || 'Failed to create channel');
+      return await res.json();
+    }
+    // State
+    let searchTerm = '';
+    let inputError = false;
+    let channelName = '';
+    let channelDesc = '';
+    let selectedFindChannel = null;
+    // DOM Elements
+    const popupContainer = document.getElementById('popupContainer');
+    const toastContainer = document.getElementById('toastContainer');
+    const createChannelBox = document.getElementById('createChannelBox');
+    const joinChannelBox = document.getElementById('joinChannelBox');
+    const findChannelInput = document.getElementById('findChannelInput');
+    const findChannelList = document.getElementById('findChannelList');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const seeAllBtn = document.getElementById('seeAllBtn');
+    // Toast
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = msg;
+      toastContainer.appendChild(toast);
+      setTimeout(() => { toast.remove(); }, 2500);
+    }
+    // Render Find Channel List (main page)
+    async function renderFindChannelList() {
+      findChannelList.innerHTML = '';
+      let allChannels = await fetchAllChannels();
+      let filtered = allChannels.filter(c => c.name.toLowerCase().includes(searchTerm.toLowerCase()));
+      if (filtered.length === 0) {
+        findChannelList.innerHTML = '<span style="color:#888;font-size:14px;">No channels found</span>';
+        return;
+      }
+      filtered.forEach(channel => {
+        const div = document.createElement('div');
+        div.className = 'sharerideplace1' + (selectedFindChannel === channel.name ? ' selected' : '');
+        div.textContent = channel.name;
+        div.title = channel.desc || '';
+        div.onclick = () => { 
+          window.location.href = '/channel/' + encodeURIComponent(channel.name); 
+        };
+        findChannelList.appendChild(div);
+      });
+    }
+    // Create Channel Popup
+    function showCreateChannelPopup() {
+      popupContainer.innerHTML = `
+        <div class="channel-popup-overlay">
+          <div class="channel-popup-container">
+            <button class="popup-close-btn" id="popupCloseBtn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+            <h2 class="channel-popup-heading">Create channel</h2>
+            <input type="text" id="popupChannelInput" class="channel-popup-input${inputError ? ' channel-input-error' : ''}" placeholder="Enter channel name" value="${channelName.replace(/"/g, '&quot;')}">
+            <textarea id="popupChannelDesc" class="channel-popup-desc" placeholder="Enter channel description (optional)">${channelDesc.replace(/</g, '&lt;')}</textarea>
+            ${inputError ? '<p class="channel-error-message">Please enter a channel name</p>' : ''}
+            <div class="channel-button-container">
+              <button class="channel-cancel-button" id="popupCancelBtn"><i class="fa-solid fa-xmark"></i> Cancel</button>
+              <button class="channel-create-button" id="popupCreateBtn"><i class="fa-solid fa-plus"></i> Create Channel</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('popupChannelInput').focus();
+      document.getElementById('popupCloseBtn').onclick = () => { popupContainer.innerHTML = ''; };
+      document.getElementById('popupCancelBtn').onclick = () => {
+        popupContainer.innerHTML = '';
+        channelName = '';
+        channelDesc = '';
+        inputError = false;
+      };
+      document.getElementById('popupCreateBtn').onclick = async () => {
+        const val = document.getElementById('popupChannelInput').value.trim();
+        const desc = document.getElementById('popupChannelDesc').value.trim();
+        if (!val) {
+          inputError = true;
+          channelName = '';
+          showCreateChannelPopup();
+          return;
+        }
+        try {
+          await createChannelOnServer(val, desc);
+          channelName = '';
+          channelDesc = '';
+          inputError = false;
+          popupContainer.innerHTML = '';
+          renderFindChannelList();
+          showToast('Channel created');
+        } catch (err) {
+          inputError = true;
+          channelName = val;
+          showCreateChannelPopup();
+          showToast(err.message);
+        }
+      };
+      document.getElementById('popupChannelInput').oninput = (e) => {
+        channelName = e.target.value;
+        if (inputError && channelName.trim()) {
+          inputError = false;
+        }
+      };
+      document.getElementById('popupChannelDesc').oninput = (e) => {
+        channelDesc = e.target.value;
+      };
+    }
+    // Join Channel Popup
+    function showJoinChannelPopup() {
+      popupContainer.innerHTML = `
+        <div class="channel-popup-overlay">
+          <div class="channel-popup-container">
+            <button class="popup-close-btn" id="popupCloseBtn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+            <h2 class="channel-popup-heading">Join a channel</h2>
+            <div class="channel-search-container">
+              <input type="text" id="popupSearchInput" class="channel-search-input" placeholder="Search channels..." value="${searchTerm.replace(/"/g, '&quot;')}">
+            </div>
+            <div class="channel-list-container" id="popupChannelList">
+              <!-- Dynamic -->
+            </div>
+            <div class="channel-button-container">
+              <button class="channel-cancel-button" id="popupCancelBtn"><i class="fa-solid fa-xmark"></i> Close</button>
+            </div>
+          </div>
+        </div>
+      `;
+      const popupSearchInput = document.getElementById('popupSearchInput');
+      const popupChannelList = document.getElementById('popupChannelList');
+      async function renderPopupChannelList() {
+        popupChannelList.innerHTML = '';
+        let allChannels = await fetchAllChannels();
+        let filtered = allChannels.filter(c => c.name.toLowerCase().includes(popupSearchInput.value.toLowerCase()));
+        filtered = filtered.sort((a, b) => a.name.localeCompare(b.name));
+        if (filtered.length === 0) {
+          popupChannelList.innerHTML = '<p class="channel-no-results">No channels found</p>';
+          return;
+        }
+        filtered.forEach(channel => {
+          const div = document.createElement('div');
+          div.className = 'channel-list-item' + (selectedFindChannel === channel.name ? ' selected' : '');
+          div.innerHTML = `<span><i class='fa-solid fa-hashtag'></i> ${channel.name}</span> <span class="channel-desc">${channel.desc ? channel.desc : ''}</span>`;
+          div.onclick = () => {
+            window.location.href = '/channel/' + encodeURIComponent(channel.name);
+          };
+          popupChannelList.appendChild(div);
+        });
+      }
+      popupSearchInput.oninput = renderPopupChannelList;
+      renderPopupChannelList();
+      document.getElementById('popupCloseBtn').onclick = () => {
+        popupContainer.innerHTML = '';
+      };
+      document.getElementById('popupCancelBtn').onclick = () => {
+        popupContainer.innerHTML = '';
+      };
+    }
+    // Event Listeners
+    createChannelBox.onclick = showCreateChannelPopup;
+    joinChannelBox.onclick = showJoinChannelPopup;
+    findChannelInput.oninput = (e) => {
+      searchTerm = e.target.value;
+      renderFindChannelList();
+    };
+    clearSearchBtn.onclick = () => {
+      searchTerm = '';
+      findChannelInput.value = '';
+      renderFindChannelList();
+    };
+    seeAllBtn.onclick = () => {
+      searchTerm = '';
+      findChannelInput.value = '';
+      renderFindChannelList();
+    };
+    // Initial render
+    renderFindChannelList();
+  </script>
+   <%- include("partials/footer") %> 
+</body>
+</html> 

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results</title>
+  <link rel="stylesheet" href="/css/index.css">
+  <style>
+    .back-btn {
+      display: inline-block;
+      margin: 24px 0 0 24px;
+      padding: 10px 24px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(90deg, #277b52de 0%, #1c3b35 100%);
+      color: #fff;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 2px 8px #0001;
+      transition: background 0.2s;
+    }
+    .back-btn:hover {
+      background: linear-gradient(90deg, #1c3b35 0%, #277b52de 100%);
+    }
+  </style>
+</head>
+<body>
+  <a href="/" class="back-btn">&larr; Back to Home</a>
+  <div class="hotelsmain">
+    <div class="hotelscenter">
+      <div class="firsthotelstopsection">
+        <div class="firsthotelstopleft">
+          <h1>Search Results</h1>
+        </div>
+        <div class="firsthotelstopright">
+          <p>
+            <% if (search.location) { %>Location: <b><%= search.location %></b><% } %>
+            <% if (search.checkin) { %> | Check In: <b><%= search.checkin %></b><% } %>
+            <% if (search.checkout) { %> | Check Out: <b><%= search.checkout %></b><% } %>
+            <% if (search.guests) { %> | Guests: <b><%= search.guests %></b><% } %>
+          </p>
+        </div>
+      </div>
+      <div class="project-card">
+        <% if (hotels.length === 0) { %>
+          <div style="grid-column: 1/-1; text-align: center; color: #888; font-size: 1.2em; padding: 40px 0;">No hotels found matching your search.</div>
+        <% } %>
+        <% hotels.forEach(function(hotel) { %>
+          <div class="firsthotelsitem">
+            <div class="firstcarimage">
+              <img src="/images/<%= hotel.name.replace(/\s/g, '') %>.jpg" alt="<%= hotel.name %>" onerror="this.onerror=null;this.src='/images/Rectangle 29.png';" />
+            </div>
+            <div class="portfolio-info">
+              <h2 id="set-firstcarname"><%= hotel.name %></h2>
+              <p id="set-firstcarfacilities">AC / Wifi / Dinner</p>
+              <div class="firstcarcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+              <p id="set-firstcarpricelast">PKR <%= hotel.price %> per/person</p>
+              <a href="/hotel/<%= encodeURIComponent(hotel.name) %>/payment" class="book-now-btn">Book Now</a>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</body>
+</html> 

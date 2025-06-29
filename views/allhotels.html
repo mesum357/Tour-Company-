@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Hotels</title>
+  <style>
+    *{
+      margin: 0%;
+      padding: 0%;
+    }
+    .allhotelsheromain{
+      width: 100%;
+      height: 100vh;
+      background-image:linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2)), url('../src/images/hotelbg2.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: end;
+      flex-direction: column;
+    }
+    .allhotelshero-contant{
+      width: 100%;
+      height: 55vh;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+    #set-hero-heading{
+      width: 100%;
+      height: 10vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #set-hero-bold{
+      font-size: 44px;
+    }
+    .allhotelshero-calander{
+      width: 100%;
+      height: 30vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .allhotelsherocenter{
+      width: 75%;
+      height: 18vh;
+      display: flex;
+      align-items: center;
+      background-color: transparent;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(5px);
+      border-radius: 10px;
+      justify-content: space-around;
+    }
+    .allhotelsherobox1{
+      width: 200px ;
+      display: flex;
+      flex-direction: column;
+      height: auto;
+    }
+    .allhotelsherobox1text{
+      font-size: 14px;
+      font-weight: 600;
+      height: 5vh;
+      display: flex;
+      align-items: center;
+    }
+    .allhotelsherobox1select{
+      height: 10vh;
+      display: flex;
+      align-items: center;
+    }
+    .allhotelsherobox1select input{
+      width: 200px;
+      height: 34px;
+      outline: none;
+      border: none;
+      border-radius: 9px;
+      padding-left: 10px;
+    }
+    .allhotelsherobox1button{
+      width: 130px;
+      height: 10vh;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+    }
+    .allhotelsherobox1button button{
+      width: 120px;
+      border: none;
+      border-radius: 5px;
+      height: 34px;
+      background-color: #3467de;
+      color: #fff;
+      font-weight: 600;
+    }
+    /* Hotels section CSS (from hotels.css, fivestarhotel.css, popularhotels.css) */
+    .hotelsmain{
+      width: 100%;
+      height: auto ;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hotelscenter{
+      width: 90%;
+      height: auto;
+    }
+    .firsthotelstopsection, .hotelstopsection{
+      width: 100%;
+      height: 30vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .firsthotelstopleft, .hotelstopleft{
+      font-size: 22px;
+      height: 13vh;
+      display: flex;
+      align-items: center;
+    }
+    .firsthotelstopright, .hotelstopright{
+      font-size: 15px;
+    }
+    .hotelsflters{
+      width: 100%;
+      height: 20vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hotelsfiltercenter{
+      width: 70%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hotelsall{
+      width: 100px;
+      cursor: pointer;
+      padding: 8px 12px;
+      transition: all 0.3s ease;
+    }
+    .hotelsall:hover {
+      color: #277b52de;
+      transition: all 0.3s ease;
+    }
+    .active-location {
+      text-decoration: underline;
+      font-weight: bold;
+      color:#277b52de;
+    }
+    .project-card{
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 30px;
+      padding-bottom: 20px;
+      row-gap: 30px;
+    }
+    .firsthotelsitem, .hotelsitem{
+      width: 350px;
+      height: 75vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 10px;
+      align-items: end;
+      box-shadow:1px 5px 8px rgba(0, 0, 0, 0.3);
+    }
+    .firstcarimage, .carimage{
+      width: 100%;
+      height: 52vh;
+      background-size: cover;
+      background-position: center;
+    }
+    #set-carimage{
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+    .portfolio-info{
+      width: 97%;
+      height: 20vh;
+      display: flex;
+      flex-direction: column;
+    }
+    #set-firstcarname, #set-carname{
+      height: 7vh;
+      display: flex;
+      align-items: center;
+      font-size: 19px;
+    }
+    #set-firstcarfacilities, #set-carfacilities{
+      height: 4vh;
+      display: flex;
+      align-items: start;
+      font-size: 15px;
+      color: gray;
+      font-weight: 400;
+    }
+    #set-firstcarpricelast, #set-carprice{
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .firstcarcard-rating, .carcard-rating{
+      font-size: 20px !important;
+    }
+    @media (max-width: 1024px){
+      .firsthotelstopleft, .hotelstopleft {
+        font-size: 17px;
+      }
+      .firsthotelstopright, .hotelstopright{
+        font-size: 14px;    
+      }
+      .project-card{
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 20px;
+        padding-bottom: 20px;
+        row-gap: 20px;
+      }
+      .firsthotelsitem, .hotelsitem{
+        width: 285px;
+        height: 70vh;
+        display: flex;
+        flex-direction: column;
+        border-radius: 10px;
+        align-items: end;
+        box-shadow:1px 5px 8px rgba(0, 0, 0, 0.3);
+      }
+      .firstcarimage, .carimage{
+        height: 47vh;
+      }
+      #set-firstcarname, #set-carname{
+        height: 10vh;
+        font-size: 16px;    
+      }
+      #set-firstcarfacilities, #set-carfacilities{
+        height: 6vh;
+        font-size: 14px;    
+      }
+      .firstcarcard-rating, .carcard-rating{    
+        font-size: 16px !important;    
+      }
+      #set-firstcarpricelast, #set-carprice{
+        height: 6vh;
+        font-size: 15px;    
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <div class="allhotelsheromain">
+    <div class="allhotelshero-contant">
+      <p id="set-hero-heading"> Its time to go</p>
+      <h1 id="set-hero-bold">
+        Don't just deam about it,plan it. <br /> Travel.
+      </h1>
+    </div>
+    <div class="allhotelshero-calander">
+      <div class="allhotelsherocenter">
+        <div class="allhotelsherobox1">
+          <div class="allhotelsherobox1text">Location</div>
+          <div class="allhotelsherobox1select">
+            <input type="text" placeholder="Hunza" />
+          </div>
+        </div>
+        <div class="allhotelsherobox1">
+          <div class="allhotelsherobox1text">Check In | Check Out</div>
+          <div class="allhotelsherobox1select">
+            <input type="date" placeholder="Check In" style="margin-right: 5px;" />
+            <input type="date" placeholder="Check Out" />
+          </div>
+        </div>
+        <div class="allhotelsherobox1">
+          <div class="allhotelsherobox1text">Guest</div>
+          <div class="allhotelsherobox1select">
+            <input type="number" placeholder="5 person" />
+          </div>
+        </div>
+        <div class="allhotelsherobox1button">
+          <button>Search</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hotels Section -->
+  <div class="hotelsmain">
+    <div class="hotelscenter">
+      <div class="firsthotelstopsection">
+        <div class="firsthotelstopleft">
+          <h1>Recommended hotels</h1>
+        </div>
+        <div class="firsthotelstopright">
+          <p>Between soft pillows and stunning views, i found my escape <br /> Because a great hotel turns every
+              trip into a unforgettable journey <br /> no matter how far you roam.
+          </p>
+        </div>
+      </div>
+      <div class="hotelsflters">
+        <div class="hotelsfiltercenter">
+          <div class="hotelsall active-location">Gilgit</div>
+          <div class="hotelsall">Hunza</div>
+          <div class="hotelsall">Karachi</div>
+          <div class="hotelsall">Lahore</div>
+          <div class="hotelsall">KPK</div>
+          <div class="hotelsall">Sost</div>
+          <div class="hotelsall">See all</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <!-- Hotel cards start -->
+        <div class="firsthotelsitem">
+          <div class="firstcarimage">
+            <img id="set-carimage" src="images/Rectangle 29.png" alt="Gilgit" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-firstcarname">Ramada Gilgit</h2>
+            <p id="set-firstcarfacilities">AC / Wifi / Dinner</p>
+            <div class="firstcarcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-firstcarpricelast">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="firsthotelsitem">
+          <div class="firstcarimage">
+            <img id="set-carimage" src="images/hotel3.jpg" alt="Gilgit" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-firstcarname">Rakaposhi Gilgit</h2>
+            <p id="set-firstcarfacilities">AC / Wifi / Dinner</p>
+            <div class="firstcarcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-firstcarpricelast">PKR 9000 per/person</p>
+          </div>
+        </div>
+        <div class="firsthotelsitem">
+          <div class="firstcarimage">
+            <img id="set-carimage" src="images/Rectangle 30.png" alt="Gilgit" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-firstcarname">Darbaar Gilgit</h2>
+            <p id="set-firstcarfacilities">AC/Wifi/Dinner</p>
+            <div class="firstcarcard-rating">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+            <p id="set-firstcarpricelast">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="firsthotelsitem">
+          <div class="firstcarimage">
+            <img id="set-carimage" src="images/Rectangle 30.png" alt="Hunza" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-firstcarname">OLd Hunza Inn</h2>
+            <p id="set-firstcarfacilities">AC/Wifi/Dinner</p>
+            <div class="firstcarcard-rating">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+            <p id="set-firstcarpricelast">PKR 8000 per/person</p>
+          </div>
+        </div>
+        <div class="firsthotelsitem">
+          <div class="firstcarimage">
+            <img id="set-carimage" src="images/kia1.jpg" alt="Hunza" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-firstcarname">Eagle Nest</h2>
+            <p id="set-firstcarfacilities">AC/Wifi/Dinner</p>
+            <div class="firstcarcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-firstcarpricelast">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="firsthotelsitem">
+          <div class="firstcarimage">
+            <img id="set-carimage" src="images/honda.jpg" alt="Lahore" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-firstcarname">Lahori Beryani center</h2>
+            <p id="set-firstcarfacilities">AC/Wifi/Dinner</p>
+            <div class="firstcarcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-firstcarpricelast">PKR 6000 per/person</p>
+          </div>
+        </div>
+        <div class="firsthotelsitem">
+          <div class="firstcarimage">
+            <img id="set-carimage" src="images/honda1.jpg" alt="Lahore" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-firstcarname">Fast food center</h2>
+            <p id="set-firstcarfacilities">AC/Wifi/Dinner</p>
+            <div class="firstcarcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-firstcarpricelast">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="firsthotelsitem">
+          <div class="firstcarimage">
+            <img id="set-carimage" src="images/honda2.jpg" alt="KPK" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-firstcarname">Queeta Cafe</h2>
+            <p id="set-firstcarfacilities">AC/Wifi/Dinner</p>
+            <div class="firstcarcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-firstcarpricelast">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="firsthotelsitem">
+          <div class="firstcarimage">
+            <img id="set-carimage" src="images/landcruser2.jpeg" alt="Karachi" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-firstcarname">Karachi food area</h2>
+            <p id="set-firstcarfacilities">AC/Wifi/Dinner</p>
+            <div class="firstcarcard-rating">&#11088;&#11088;&#11088;&#9734;&#9734;</div>
+            <p id="set-firstcarpricelast">PKR 9000 per/person</p>
+          </div>
+        </div>
+        <div class="firsthotelsitem">
+          <div class="firstcarimage">
+            <img id="set-carimage" src="images/mgcar1.jpg" alt="Sost" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-firstcarname">Dinner center </h2>
+            <p id="set-firstcarfacilities">AC/Wifi/Dinner</p>
+            <div class="firstcarcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-firstcarpricelast">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <!-- Hotel cards end -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Five Star Hotels Section -->
+  <div class="hotelsmain">
+    <div class="hotelscenter">
+      <div class="hotelstopsection">
+        <div class="hotelstopleft">
+          <h1>5Star hotels & resturants</h1>
+        </div>
+        <div class="hotelstopright">
+          <p>
+            Between soft pillows and stunning views, i found my escape <br />
+            Because a great hotel turns every trip into a unforgettable journey <br /> no matter how far you roam.
+          </p>
+        </div>
+      </div>
+      <div class="hotelsflters">
+        <div class="hotelsfiltercenter">
+          <div class="hotelsall active-location">Karachi</div>
+          <div class="hotelsall">Gilgit</div>
+          <div class="hotelsall">Hunza</div>
+          <div class="hotelsall">Lahore</div>
+          <div class="hotelsall">KPK</div>
+          <div class="hotelsall">Sost</div>
+          <div class="hotelsall">See all</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <!-- Five Star Hotel cards start -->
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/Rectangle 29.png" alt="Gilgit" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Ramada Gilgit</h2>
+            <p id="set-carfacilities">AC / Wifi / Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/5starhotel2.png" alt="Karachi" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Heritage Luxury Hotel</h2>
+            <p id="set-carfacilities">AC / Wifi / Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 9000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/5starhotel1.png" alt="Karachi" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Regent Plaza</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda.jpg" alt="Hunza" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">OLd Hunza Inn</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+            <p id="set-carprice">PKR 8000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/kia1.jpg" alt="Hunza" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Eagle Nest</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda.jpg" alt="Lahore" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Lahori Beryani center</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 6000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda1.jpg" alt="Lahore" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Fast food center</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda2.jpg" alt="KPK" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Queeta Cafe</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/5starhotel3.jpg" alt="Karachi" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Ramada</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#9734;&#9734;</div>
+            <p id="set-carprice">PKR 9000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/mgcar1.jpg" alt="Sost" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Dinner center </h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <!-- Five Star Hotel cards end -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Popular Hotels Section -->
+  <div class="hotelsmain">
+    <div class="hotelscenter">
+      <div class="hotelstopsection">
+        <div class="hotelstopleft">
+          <h1>Popular hotels & resturants</h1>
+        </div>
+        <div class="hotelstopright">
+          <p>
+            Between soft pillows and stunning views, i found my escape <br />
+            Because a great hotel turns every trip into a unforgettable journey <br /> no matter how far you roam.
+          </p>
+        </div>
+      </div>
+      <div class="hotelsflters">
+        <div class="hotelsfiltercenter">
+          <div class="hotelsall active-location">Gilgit</div>
+          <div class="hotelsall">Hunza</div>
+          <div class="hotelsall">Karachi</div>
+          <div class="hotelsall">Lahore</div>
+          <div class="hotelsall">KPK</div>
+          <div class="hotelsall">Sost</div>
+          <div class="hotelsall">See all</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <!-- Popular Hotel cards start -->
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/Rectangle 29.png" alt="Gilgit" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Ramada Gilgit</h2>
+            <p id="set-carfacilities">AC / Wifi / Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/hotel3.jpg" alt="Gilgit" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Rakaposhi Gilgit</h2>
+            <p id="set-carfacilities">AC / Wifi / Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 9000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/Rectangle 30.png" alt="Gilgit" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Darbaar Gilgit</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/Rectangle 30.png" alt="Hunza" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">OLd Hunza Inn</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+            <p id="set-carprice">PKR 8000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/kia1.jpg" alt="Hunza" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Eagle Nest</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda.jpg" alt="Lahore" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Lahori Beryani center</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 6000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda1.jpg" alt="Lahore" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Fast food center</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/honda2.jpg" alt="KPK" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Queeta Cafe</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/landcruser2.jpeg" alt="Karachi" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Karachi food area</h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#9734;&#9734;</div>
+            <p id="set-carprice">PKR 9000 per/person</p>
+          </div>
+        </div>
+        <div class="hotelsitem">
+          <div class="carimage">
+            <img id="set-carimage" src="images/mgcar1.jpg" alt="Sost" />
+          </div>
+          <div class="portfolio-info">
+            <h2 id="set-carname">Dinner center </h2>
+            <p id="set-carfacilities">AC/Wifi/Dinner</p>
+            <div class="carcard-rating">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+            <p id="set-carprice">PKR 7000 per/person</p>
+          </div>
+        </div>
+        <!-- Popular Hotel cards end -->
+      </div>
+    </div>
+  </div>
+</body>
+</html> 

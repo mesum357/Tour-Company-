@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Hotels</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    *{
+      margin: 0%;
+      padding: 0%;
+    }
+    .allhotelsheromain{
+      width: 100%;
+      height: 100vh;
+      background-image: url('/images/hotelbg.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: end;
+      flex-direction: column;
+    }
+    .allhotelshero-contant{
+      width: 100%;
+      height: 55vh;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+    #set-hero-heading{
+      width: 100%;
+      height: 10vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #set-hero-bold{
+      font-size: 44px;
+    }
+    .allhotelshero-calander{
+      width: 100%;
+      height: 30vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .allhotelsherocenter{
+      width: 75%;
+      height: 18vh;
+      display: flex;
+      align-items: center;
+      background-color: transparent;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(5px);
+      border-radius: 10px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .allhotelsherobox1{
+      width: 200px ;
+      display: flex;
+      flex-direction: column;
+      height: auto;
+    }
+    .allhotelsherobox1text{
+      font-size: 14px;
+      font-weight: 600;
+      height: 5vh;
+      display: flex;
+      align-items: center;
+    }
+    .allhotelsherobox1select{
+      height: 10vh;
+      display: flex;
+      align-items: center;
+      
+    }
+
+    @media screen and (max-width:900px) {
+        .allhotelsherobox1select{
+            flex-wrap: wrap;
+        } 
+        .allhotelsherocenter{
+            height: auto;
+            padding: 20px;
+            
+        }
+    }
+    .allhotelsherobox1select input{
+      width: 200px;
+      height: 34px;
+      outline: none;
+      border: none;
+      border-radius: 9px;
+      padding-left: 10px;
+    }
+    .allhotelsherobox1button{
+      width: 130px;
+      height: 10vh;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+    }
+    .allhotelsherobox1button button{
+      width: 120px;
+      border: none;
+      border-radius: 5px;
+      height: 34px;
+      background-color: #3467de;
+      color: #fff;
+      font-weight: 600;
+    }
+    /* Hotels section CSS (from hotels.css, fivestarhotel.css, popularhotels.css) */
+    .hotelsmain{
+      width: 100%;
+      height: auto ;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hotelscenter{
+      width: 90%;
+      height: auto;
+    }
+    .firsthotelstopsection, .hotelstopsection{
+      width: 100%;
+      height: 30vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .firsthotelstopleft, .hotelstopleft{
+      font-size: 22px;
+      height: 13vh;
+      display: flex;
+      align-items: center;
+    }
+    .firsthotelstopright, .hotelstopright{
+      font-size: 15px;
+    }
+    .hotelsflters{
+      width: 100%;
+      height: 20vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hotelsfiltercenter{
+      width: 70%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hotelsall{
+      width: 100px;
+      cursor: pointer;
+      padding: 8px 12px;
+      transition: all 0.3s ease;
+    }
+    .hotelsall:hover {
+      color: #277b52de;
+      transition: all 0.3s ease;
+    }
+    .active-location {
+      text-decoration: underline;
+      font-weight: bold;
+      color:#277b52de;
+    }
+    .project-card{
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 30px;
+      padding-bottom: 20px;
+      row-gap: 30px;
+    }
+    .firsthotelsitem, .hotelsitem{
+      width: 320px;
+      min-width: 220px;
+      height: 420px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      align-items: stretch;
+      box-shadow: 0 8px 32px rgba(52, 103, 222, 0.10);
+      background: #fff;
+      transition: box-shadow 0.2s, transform 0.2s;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 18px;
+      border: none;
+      justify-content: space-between;
+    }
+    .firsthotelsitem:hover, .hotelsitem:hover {
+      box-shadow: 0 16px 48px rgba(52, 103, 222, 0.18);
+      transform: translateY(-6px) scale(1.03);
+    }
+    .hotel-category-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: linear-gradient(90deg, #277b52de 0%, #3467de 100%);
+      color: #fff;
+      font-size: 0.92em;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      z-index: 2;
+      box-shadow: 0 2px 8px #0002;
+      text-transform: capitalize;
+    }
+    .firstcarimage, .carimage{
+      width: 100%;
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hotel-image-gradient {
+      position: absolute;
+      left: 0; right: 0; bottom: 0; height: 60px;
+      background: linear-gradient(to top, rgba(52,103,222,0.13) 60%, rgba(255,255,255,0) 100%);
+      z-index: 1;
+    }
+    #set-carimage{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      transition: transform 0.2s;
+      z-index: 0;
+      position: relative;
+    }
+    .firsthotelsitem:hover #set-carimage, .hotelsitem:hover #set-carimage {
+      transform: scale(1.045);
+    }
+    .portfolio-info{
+      width: 100%;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 22px 18px 22px;
+      gap: 8px;
+      background: #fff;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      position: relative;
+      font-family: 'Inter', Arial, sans-serif;
+      flex: 1 1 auto;
+      justify-content: flex-start;
+    }
+    #set-firstcarname, #set-carname{
+      font-size: 1.22em;
+      font-weight: 800;
+      color: #1c3b35;
+      margin-bottom: 2px;
+      letter-spacing: 0.2px;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+    #set-firstcarfacilities, #set-carfacilities{
+      font-size: 1em;
+      color: #277b52de;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .firstcarcard-rating, .carcard-rating{
+      font-size: 1.1em !important;
+      color: #f7b731;
+      margin-bottom: 2px;
+    }
+    #set-firstcarpricelast, #set-carprice{
+      font-size: 1.09em;
+      font-weight: 700;
+      color: #3467de;
+      margin-bottom: 8px;
+    }
+    .book-now-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 12px 0;
+      border: none;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(90deg, #277b52de 0%, #3467de 100%);
+      color: #fff;
+      font-size: 1.08em;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #0001;
+      transition: background 0.2s, transform 0.2s;
+      letter-spacing: 0.5px;
+      z-index: 2;
+      display: block;
+      text-decoration: none !important;
+    }
+    .book-now-btn:hover {
+      background: linear-gradient(90deg, #3467de 0%, #277b52de 100%);
+      transform: scale(1.07);
+    }
+    @media (max-width: 900px) {
+      .firsthotelsitem, .hotelsitem {
+        width: 97vw;
+        min-width: 140px;
+        height: 340px;
+      }
+      .firstcarimage, .carimage {
+        height: 120px;
+      }
+      .portfolio-info {
+        padding: 12px 8px 8px 8px;
+      }
+      .book-now-btn {
+        right: 8px;
+        bottom: 8px;
+        padding: 8px 18px;
+        border-radius: 14px;
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+    <%- include("partials/header") %>
+  <!-- Hero Section -->
+  <div class="allhotelsheromain">
+    <div class="allhotelshero-contant">
+      <p id="set-hero-heading"> Its time to go</p>
+      <h1 id="set-hero-bold">
+        Don't just deam about it,plan it. <br /> Travel.
+      </h1>
+    </div>
+    <div class="allhotelshero-calander">
+      <form class="allhotelsherocenter" method="get" action="/hotels" style="width: 100%; max-width: 900px; margin: 0 auto;">
+        <div class="allhotelsherobox1">
+          <div class="allhotelsherobox1text">Location</div>
+          <div class="allhotelsherobox1select">
+            <input type="text" name="location" placeholder="Hunza" value="<%= typeof search !== 'undefined' && search.location ? search.location : '' %>" />
+          </div>
+        </div>
+        <div class="allhotelsherobox1">
+          <div class="allhotelsherobox1text">Check In | Check Out</div>
+          <div class="allhotelsherobox1select">
+            <input type="date" name="checkin" placeholder="Check In" style="margin-right: 5px;" value="<%= typeof search !== 'undefined' && search.checkin ? search.checkin : '' %>" />
+            <input type="date" name="checkout" placeholder="Check Out" value="<%= typeof search !== 'undefined' && search.checkout ? search.checkout : '' %>" />
+          </div>
+        </div>
+        <div class="allhotelsherobox1">
+          <div class="allhotelsherobox1text">Guest</div>
+          <div class="allhotelsherobox1select">
+            <input type="number" name="guests" placeholder="5 person" value="<%= typeof search !== 'undefined' && search.guests ? search.guests : '' %>" />
+          </div>
+        </div>
+        <div class="allhotelsherobox1button">
+          <button type="submit">Search</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hotels Section -->
+  <div class="hotelsmain">
+    <div class="hotelscenter">
+      <div class="firsthotelstopsection">
+        <div class="firsthotelstopleft">
+          <h1>Recommended Hotels</h1>
+        </div>
+        <div class="firsthotelstopright">
+          <p>Between soft pillows and stunning views, find your escape.<br />A great hotel turns every trip into an unforgettable journey.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <% if (recommendedHotels && recommendedHotels.length > 0) { %>
+          <% recommendedHotels.forEach(function(hotel) { %>
+            <div class="firsthotelsitem">
+              <div class="hotel-category-badge"><%= hotel.category || '' %></div>
+              <div class="hotel-image-gradient"></div>
+              <div class="firstcarimage">
+                <img id="set-carimage" src="<%= hotel.image && hotel.image.startsWith('http') ? hotel.image : 'images/' + hotel.image %>" alt="<%= hotel.location %>" onerror="this.onerror=null;this.src='images/Rectangle 29.png';" />
+              </div>
+              <div class="portfolio-info">
+                <h2 id="set-firstcarname"><%= hotel.name %></h2>
+                <p id="set-firstcarfacilities"><%= hotel.location %></p>
+                <div class="firstcarcard-rating">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                </div>
+                <p id="set-firstcarpricelast">PKR <%= hotel.price %> per/person</p>
+                <a href="/hotel/<%= encodeURIComponent(hotel.name) %>/payment" class="book-now-btn">Book Now</a>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div style="grid-column: 1/-1; text-align: center; color: #888; font-size: 1.2em; padding: 40px 0;">No recommended hotels found.</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Five Star Hotels Section -->
+  <div class="hotelsmain">
+    <div class="hotelscenter">
+      <div class="hotelstopsection">
+        <div class="hotelstopleft">
+          <h1>5 Star Hotels & Restaurants</h1>
+        </div>
+        <div class="hotelstopright">
+          <p>Between soft pillows and stunning views, find your escape.<br />A great hotel turns every trip into an unforgettable journey.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <% if (fivestarHotels && fivestarHotels.length > 0) { %>
+          <% fivestarHotels.forEach(function(hotel) { %>
+            <div class="hotelsitem">
+              <div class="hotel-category-badge"><%= hotel.category || '' %></div>
+              <div class="hotel-image-gradient"></div>
+              <div class="carimage">
+                <img id="set-carimage" src="<%= hotel.image && hotel.image.startsWith('http') ? hotel.image : 'images/' + hotel.image %>" alt="<%= hotel.location %>" onerror="this.onerror=null;this.src='images/Rectangle 29.png';" />
+              </div>
+              <div class="portfolio-info">
+                <h2 id="set-carname"><%= hotel.name %></h2>
+                <p id="set-carfacilities"><%= hotel.location %></p>
+                <div class="carcard-rating">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <p id="set-carprice">PKR <%= hotel.price %> per/person</p>
+                <a href="/hotel/<%= encodeURIComponent(hotel.name) %>/payment" class="book-now-btn">Book Now</a>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div style="grid-column: 1/-1; text-align: center; color: #888; font-size: 1.2em; padding: 40px 0;">No five star hotels found.</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popular Hotels Section -->
+  <div class="hotelsmain">
+    <div class="hotelscenter">
+      <div class="hotelstopsection">
+        <div class="hotelstopleft">
+          <h1>Popular Hotels & Restaurants</h1>
+        </div>
+        <div class="hotelstopright">
+          <p>Between soft pillows and stunning views, find your escape.<br />A great hotel turns every trip into an unforgettable journey.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <% if (popularHotels && popularHotels.length > 0) { %>
+          <% popularHotels.forEach(function(hotel) { %>
+            <div class="hotelsitem">
+              <div class="hotel-category-badge"><%= hotel.category || '' %></div>
+              <div class="hotel-image-gradient"></div>
+              <div class="carimage">
+                <img id="set-carimage" src="<%= hotel.image && hotel.image.startsWith('http') ? hotel.image : 'images/' + hotel.image %>" alt="<%= hotel.location %>" onerror="this.onerror=null;this.src='images/Rectangle 29.png';" />
+              </div>
+              <div class="portfolio-info">
+                <h2 id="set-carname"><%= hotel.name %></h2>
+                <p id="set-carfacilities"><%= hotel.location %></p>
+                <div class="carcard-rating">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                </div>
+                <p id="set-carprice">PKR <%= hotel.price %> per/person</p>
+                <a href="/hotel/<%= encodeURIComponent(hotel.name) %>/payment" class="book-now-btn">Book Now</a>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div style="grid-column: 1/-1; text-align: center; color: #888; font-size: 1.2em; padding: 40px 0;">No popular hotels found.</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+  <%- include("partials/footer") %> 
+</body>
+</html> 

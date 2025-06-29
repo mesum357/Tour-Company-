@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destination - Smart Travel</title>
+</head>
+<body>
+
+    <%- include("partials/header") %>
+    <div class="destination-hero">
+      <div class="destination-hero-content">
+        <h1>Destination</h1>
+      </div>
+    </div>
+    
+    <!-- Current Location Info Section -->
+    <div class="location-info-section" id="locationInfoSection" style="display: none;">
+      <div class="location-info-container">
+        <div class="current-location-info">
+          <div class="location-icon">
+            <i class="fa-solid fa-location-crosshairs"></i>
+          </div>
+          <div class="location-details">
+            <h3>Your Current Location</h3>
+            <p id="currentLocationText">Detecting your location...</p>
+          </div>
+        </div>
+        <div class="route-info" id="routeInfo" style="display: none;">
+          <div class="route-icon">
+            <i class="fa-solid fa-route"></i>
+          </div>
+          <div class="route-details">
+            <h3>Route Information</h3>
+            <p id="routeDistance">Calculating distance...</p>
+            <p id="routeDuration">Calculating duration...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="destination-search-section">
+      <div class="destination-search-bar">
+        <input type="text" id="destinationSearchInput" placeholder="Search locations in Gilgit Baltistan or Pakistan..." />
+        <button id="destinationSearchBtn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+        <button id="getLocationBtn" class="location-btn"><i class="fa-solid fa-crosshairs"></i> Use My Location</button>
+      </div>
+      <div class="destination-map-container">
+        <div class="map-info" id="mapInfo" style="display: none;">
+          <i class="fa-solid fa-map-marker-alt"></i>
+          <span id="mapInfoText">Showing destination location</span>
+        </div>
+        <iframe id="destinationMap" width="100%" height="450" style="border:0; border-radius:16px; box-shadow:0 2px 16px #0001;" allowfullscreen loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1048572.8571428572!2d73.0!3d35.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38e6cfb2e2b1b1b1%3A0x1b1b1b1b1b1b1b1b!2sGilgit-Baltistan!5e0!3m2!1sen!2s!4v1680000000000!5m2!1sen!2s"></iframe>
+      </div>
+      <div class="destination-results" id="destinationResults">
+        <!-- Hotel results will appear here -->
+      </div>
+    </div>
+    <style>
+      .destination-hero {
+        width: 100%;
+        min-height: 28vh;
+        background-image: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2)), url('images/hotelbg2.jpg');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 2.2em;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-shadow: 0 2px 8px #0008;
+      }
+      .destination-hero-content {
+        width: 100%;
+        text-align: center;
+        padding: 40px 0 20px 0;
+      }
+      
+      /* Location Info Section Styles */
+      .location-info-section {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        padding: 20px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .location-info-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .current-location-info, .route-info {
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-width: 280px;
+        border: 1px solid #e2e8f0;
+      }
+      .location-icon, .route-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5em;
+        color: #fff;
+      }
+      .location-icon {
+        background: linear-gradient(135deg, #277b52de 0%, #1c3b35 100%);
+      }
+      .route-icon {
+        background: linear-gradient(135deg, #3467de 0%, #1e40af 100%);
+      }
+      .location-details h3, .route-details h3 {
+        margin: 0 0 5px 0;
+        font-size: 1.1em;
+        font-weight: 600;
+        color: #1c3b35;
+      }
+      .location-details p, .route-details p {
+        margin: 0;
+        font-size: 0.95em;
+        color: #64748b;
+        line-height: 1.4;
+      }
+      .route-details p {
+        margin-bottom: 3px;
+      }
+      
+      .destination-search-section {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 32px 12px 40px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .destination-search-bar {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+      .destination-search-bar input {
+        width: 60%;
+        min-width: 160px;
+        max-width: 400px;
+        padding: 10px 16px;
+        border-radius: 24px;
+        border: 1.5px solid #e0eafc;
+        font-size: 1.08em;
+        outline: none;
+        background: #f7fafd;
+        transition: border 0.2s;
+      }
+      .destination-search-bar input:focus {
+        border: 1.5px solid #277b52de;
+        background: #fff;
+      }
+      .destination-search-bar button {
+        background: linear-gradient(90deg, #277b52de 0%, #1c3b35 100%);
+        color: #fff;
+        border: none;
+        border-radius: 24px;
+        padding: 10px 22px;
+        font-size: 1.08em;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 2px 8px #277b5211;
+        transition: background 0.2s, box-shadow 0.2s;
+      }
+      .destination-search-bar button:hover {
+        background: linear-gradient(90deg, #1c3b35 0%, #277b52de 100%);
+        box-shadow: 0 4px 16px #277b5233;
+      }
+      .location-btn {
+        background: linear-gradient(90deg, #3467de 0%, #1e40af 100%) !important;
+      }
+      .location-btn:hover {
+        background: linear-gradient(90deg, #1e40af 0%, #3467de 100%) !important;
+        box-shadow: 0 4px 16px #3467de33 !important;
+      }
+      .destination-map-container {
+        width: 100vw;
+        max-width: 100vw;
+        margin-left: 50%;
+        transform: translateX(-50%);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 2px 16px #0001;
+        margin-bottom: 18px;
+      }
+      .map-info {
+        background: linear-gradient(90deg, #277b52de 0%, #3467de 100%);
+        color: #fff;
+        padding: 12px 20px;
+        font-size: 0.95em;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+      }
+      .map-info i {
+        font-size: 1.1em;
+      }
+      #destinationMap {
+        width: 100vw !important;
+        min-width: 100vw !important;
+        max-width: 100vw !important;
+        height: 450px !important;
+        display: block;
+        border-radius: 0 0 16px 16px;
+        margin: 0 auto;
+      }
+      .destination-results {
+        margin-top: 24px;
+        min-height: 40px;
+        text-align: center;
+        color: #888;
+        font-size: 1.1em;
+      }
+      @media (max-width: 700px) {
+        .destination-hero { font-size: 1.2em; min-height: 18vh; }
+        .destination-search-bar input { width: 100%; min-width: 0; }
+        .destination-search-section { padding: 12px 2px; }
+        #destinationMap { height: 260px !important; }
+        .destination-map-container { border-radius: 8px; }
+        .location-info-container { padding: 0 10px; }
+        .current-location-info, .route-info { min-width: 250px; padding: 15px; }
+      }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script>
+      let currentLocation = null;
+      let destinationLocation = null;
+
+      // Function to get current location
+      function getCurrentLocation() {
+        const locationInfoSection = document.getElementById('locationInfoSection');
+        const currentLocationText = document.getElementById('currentLocationText');
+        
+        locationInfoSection.style.display = 'block';
+        currentLocationText.textContent = 'Getting your location...';
+        
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            function(position) {
+              currentLocation = {
+                lat: position.coords.latitude,
+                lng: position.coords.longitude
+              };
+              
+              // Get approximate location name using reverse geocoding
+              getLocationName(currentLocation.lat, currentLocation.lng);
+            },
+            function(error) {
+              currentLocationText.textContent = 'Unable to get your location. Please enable location services.';
+              console.error('Error getting location:', error);
+            },
+            {
+              enableHighAccuracy: true,
+              timeout: 10000,
+              maximumAge: 300000
+            }
+          );
+        } else {
+          currentLocationText.textContent = 'Geolocation is not supported by this browser.';
+        }
+      }
+
+      // Function to get location name from coordinates (using free service)
+      async function getLocationName(lat, lng) {
+        try {
+          // Using a free reverse geocoding service
+          const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=10`);
+          const data = await response.json();
+          
+          if (data.display_name) {
+            const address = data.display_name.split(',').slice(0, 3).join(', '); // Get first 3 parts of address
+            document.getElementById('currentLocationText').textContent = address;
+          } else {
+            document.getElementById('currentLocationText').textContent = `Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)}`;
+          }
+        } catch (error) {
+          document.getElementById('currentLocationText').textContent = `Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)}`;
+        }
+      }
+
+      // Function to calculate distance between two points
+      function calculateDistance(lat1, lon1, lat2, lon2) {
+        const R = 6371; // Radius of the Earth in kilometers
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = 
+          Math.sin(dLat/2) * Math.sin(dLat/2) +
+          Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+          Math.sin(dLon/2) * Math.sin(dLon/2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        const distance = R * c; // Distance in kilometers
+        return distance;
+      }
+
+      // Function to get route information
+      async function getRouteInfo(origin, destination) {
+        if (!currentLocation) {
+          document.getElementById('routeInfo').style.display = 'none';
+          return;
+        }
+
+        const routeInfo = document.getElementById('routeInfo');
+        const routeDistance = document.getElementById('routeDistance');
+        const routeDuration = document.getElementById('routeDuration');
+        
+        routeInfo.style.display = 'flex';
+        routeDistance.textContent = 'Calculating route...';
+        routeDuration.textContent = '';
+
+        try {
+          // Calculate direct distance
+          const distance = calculateDistance(
+            currentLocation.lat, 
+            currentLocation.lng, 
+            destination.lat, 
+            destination.lng
+          );
+          
+          routeDistance.textContent = `Distance: ${distance.toFixed(1)} km (direct)`;
+          
+          // Estimate travel time (assuming average speed of 60 km/h for road travel)
+          const estimatedTime = distance / 60; // hours
+          const hours = Math.floor(estimatedTime);
+          const minutes = Math.round((estimatedTime - hours) * 60);
+          
+          if (hours > 0) {
+            routeDuration.textContent = `Estimated time: ${hours}h ${minutes}m`;
+          } else {
+            routeDuration.textContent = `Estimated time: ${minutes}m`;
+          }
+
+          // Show the destination on the map
+          document.getElementById('destinationMap').src = `https://www.google.com/maps?q=${destination.lat},${destination.lng}&output=embed`;
+
+          // Add 'View Route in Google Maps' button
+          const viewRouteBtnId = 'viewRouteBtn';
+          let viewRouteBtn = document.getElementById(viewRouteBtnId);
+          if (!viewRouteBtn) {
+            viewRouteBtn = document.createElement('button');
+            viewRouteBtn.id = viewRouteBtnId;
+            viewRouteBtn.innerHTML = '<i class="fa-solid fa-route"></i> View Full Route in Google Maps';
+            viewRouteBtn.style.marginTop = '10px';
+            viewRouteBtn.style.background = 'linear-gradient(90deg, #277b52de 0%, #3467de 100%)';
+            viewRouteBtn.style.color = '#fff';
+            viewRouteBtn.style.border = 'none';
+            viewRouteBtn.style.borderRadius = '8px';
+            viewRouteBtn.style.padding = '10px 20px';
+            viewRouteBtn.style.fontWeight = 'bold';
+            viewRouteBtn.style.cursor = 'pointer';
+            viewRouteBtn.style.fontSize = '0.95em';
+            viewRouteBtn.style.display = 'flex';
+            viewRouteBtn.style.alignItems = 'center';
+            viewRouteBtn.style.gap = '8px';
+            viewRouteBtn.style.transition = 'all 0.2s';
+            routeInfo.appendChild(viewRouteBtn);
+            
+            // Add hover effect
+            viewRouteBtn.onmouseenter = function() {
+              this.style.transform = 'translateY(-2px)';
+              this.style.boxShadow = '0 4px 12px rgba(39, 123, 82, 0.3)';
+            };
+            viewRouteBtn.onmouseleave = function() {
+              this.style.transform = 'translateY(0)';
+              this.style.boxShadow = 'none';
+            };
+          }
+          viewRouteBtn.onclick = function() {
+            const gmapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${currentLocation.lat},${currentLocation.lng}&destination=${destination.lat},${destination.lng}`;
+            window.open(gmapsUrl, '_blank');
+          };
+        } catch (error) {
+          routeDistance.textContent = 'Unable to calculate route';
+          routeDuration.textContent = '';
+        }
+      }
+
+      // Function to geocode destination address
+      async function geocodeAddress(address) {
+        try {
+          const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}&limit=1`);
+          const data = await response.json();
+          
+          if (data && data.length > 0) {
+            return {
+              lat: parseFloat(data[0].lat),
+              lng: parseFloat(data[0].lon)
+            };
+          }
+          return null;
+        } catch (error) {
+          console.error('Geocoding error:', error);
+          return null;
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        const searchBtn = document.getElementById('destinationSearchBtn');
+        const searchInput = document.getElementById('destinationSearchInput');
+        const resultsDiv = document.getElementById('destinationResults');
+        const mapIframe = document.getElementById('destinationMap');
+        const getLocationBtn = document.getElementById('getLocationBtn');
+
+        // Get location button click handler
+        getLocationBtn.onclick = getCurrentLocation;
+
+        // Search button click handler
+        searchBtn.onclick = async function() {
+          const query = searchInput.value.trim();
+          if (!query) {
+            resultsDiv.innerHTML = '<span style="color:#e74c3c;">Please enter a location to search.</span>';
+            return;
+          }
+
+          // Show loading state
+          resultsDiv.innerHTML = '<span style="color:#888;">Searching hotels in <b>' + query + '</b>...</span>';
+
+          try {
+            // First, geocode the destination to get coordinates
+            destinationLocation = await geocodeAddress(query);
+            
+            if (destinationLocation) {
+              // Show map info
+              const mapInfo = document.getElementById('mapInfo');
+              const mapInfoText = document.getElementById('mapInfoText');
+              mapInfo.style.display = 'flex';
+              mapInfoText.textContent = `Showing destination: ${query}`;
+              
+              // If we have current location, show route info and map
+              if (currentLocation) {
+                getRouteInfo(currentLocation, destinationLocation);
+              } else {
+                // Just show the destination
+                mapIframe.src = `https://www.google.com/maps?q=${destinationLocation.lat},${destinationLocation.lng}&output=embed`;
+              }
+            } else {
+              // Hide map info for fallback
+              document.getElementById('mapInfo').style.display = 'none';
+              // Fallback to simple search
+              mapIframe.src = 'https://www.google.com/maps?q=' + encodeURIComponent(query) + '&output=embed';
+            }
+
+            // Search for hotels
+            const res = await fetch('/api/hotels/search?location=' + encodeURIComponent(query));
+            const hotels = await res.json();
+            
+            if (!Array.isArray(hotels) || hotels.length === 0) {
+              resultsDiv.innerHTML = '<span style="color:#e74c3c;">No hotels found in <b>' + query + '</b>.</span>';
+              return;
+            }
+
+            resultsDiv.innerHTML = `<div class='destination-hotel-list'>${hotels.map(hotel => `
+              <div class='destination-hotel-card'>
+                <div class='destination-hotel-img'>
+                  <img src='${hotel.image && hotel.image.startsWith('http') ? hotel.image : 'images/' + hotel.image}' alt='${hotel.name}' onerror="this.onerror=null;this.src='images/Rectangle 29.png';" />
+                </div>
+                <div class='destination-hotel-info'>
+                  <h3>${hotel.name}</h3>
+                  <div class='destination-hotel-location'><i class='fa-solid fa-location-dot'></i> ${hotel.location}</div>
+                  <div class='destination-hotel-price'>PKR ${hotel.price} per/person</div>
+                  <a href='/hotel/${encodeURIComponent(hotel.name)}/payment' class='destination-hotel-btn'>Book Now</a>
+                </div>
+              </div>
+            `).join('')}</div>`;
+
+          } catch (err) {
+            console.error('Error:', err);
+            resultsDiv.innerHTML = '<span style="color:#e74c3c;">Error searching hotels. Please try again.</span>';
+          }
+        };
+
+        // Auto-get location on page load (with user permission)
+        setTimeout(() => {
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              function(position) {
+                currentLocation = {
+                  lat: position.coords.latitude,
+                  lng: position.coords.longitude
+                };
+                document.getElementById('locationInfoSection').style.display = 'block';
+                document.getElementById('currentLocationText').textContent = `Lat: ${currentLocation.lat.toFixed(6)}, Lng: ${currentLocation.lng.toFixed(6)}`;
+                
+                // Get location name
+                getLocationName(currentLocation.lat, currentLocation.lng);
+              },
+              function(error) {
+                // User denied location access or other error - don't show location section
+                console.log('Location access denied or error:', error);
+              }
+            );
+          }
+        }, 1000);
+      });
+    </script>
+    <style>
+      .destination-hotel-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        justify-content: center;
+        margin-top: 18px;
+      }
+      .destination-hotel-card {
+        width: 320px;
+        min-width: 180px;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 4px 24px #0002;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        align-items: stretch;
+        transition: box-shadow 0.2s, transform 0.2s;
+      }
+      .destination-hotel-card:hover {
+        box-shadow: 0 16px 48px #277b5233;
+        transform: translateY(-4px) scale(1.03);
+      }
+      .destination-hotel-img {
+        width: 100%;
+        height: 160px;
+        background: #e0eafc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .destination-hotel-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-top-left-radius: 18px;
+        border-top-right-radius: 18px;
+      }
+      .destination-hotel-info {
+        padding: 18px 18px 14px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        flex: 1 1 auto;
+      }
+      .destination-hotel-info h3 {
+        font-size: 1.18em;
+        font-weight: 700;
+        color: #1c3b35;
+        margin: 0 0 2px 0;
+      }
+      .destination-hotel-location {
+        color: #277b52de;
+        font-size: 1em;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .destination-hotel-price {
+        font-size: 1.05em;
+        font-weight: 600;
+        color: #3467de;
+        margin-bottom: 6px;
+      }
+      .destination-hotel-btn {
+        margin-top: auto;
+        width: 100%;
+        padding: 10px 0;
+        border: none;
+        border-radius: 0 0 14px 14px;
+        background: linear-gradient(90deg, #277b52de 0%, #3467de 100%);
+        color: #fff;
+        font-size: 1.08em;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s, transform 0.2s;
+        letter-spacing: 0.5px;
+        z-index: 2;
+        display: block;
+        text-decoration: none !important;
+      }
+      .destination-hotel-btn:hover {
+        background: linear-gradient(90deg, #3467de 0%, #277b52de 100%);
+        transform: scale(1.04);
+      }
+      @media (max-width: 700px) {
+        .destination-hotel-list { gap: 10px; }
+        .destination-hotel-card { width: 98vw; min-width: 120px; }
+        .destination-hotel-img { height: 100px; }
+      }
+    </style>
+
+<%- include("partials/footer") %> 
+</body>
+</html>

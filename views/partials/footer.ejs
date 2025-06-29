@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+      /* Newsletter Message Animations */
+      @keyframes newsletterSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes newsletterSlideOut {
+        from {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        to {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+      }
+      
+      .newsletter-slide-out {
+        animation: newsletterSlideOut 0.3s ease-in forwards;
+      }
+    </style>
+</head>
+<body>
+    <div class="footermain">
+        <div class="footercenter">
+          <div class="footertop">
+            <div class="footertopleft">
+              <div class="footertoplogo">
+                <img id="set-footerlogo" src="images/Smart-Travel2.png" alt="Logo" />
+              </div>
+              <div class="footertopcontent">
+                <p>
+                  The world is wide, and i'm ready to explore <br /> every corner
+                </p>
+              </div>
+              <div class="footertopicons">
+                <div class="footericon1" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></div>
+                <div class="footericon1" title="Facebook"><i class="fa-brands fa-facebook"></i></div>
+                <div class="footericon1" title="Instagram"><i class="fa-brands fa-instagram"></i></div>
+                <div class="footericon1" title="Google"><i class="fa-brands fa-google"></i></div>
+              </div>
+            </div>
+            <div class="footertopright">
+              <div class="footerrightlinks">
+                <a href="/discover">Discover</a>
+                <a href="/about us">About us</a>
+                <a href="/hotels">Hotels</a>
+                <a href="/destinations">Destinations</a>
+              </div>
+              <div class="footernewsletter">
+                <p>Newsletter</p>
+              </div>
+              <div class="footrerightcenter">
+                <form id="newsletterForm" class="footeremail">
+                  <input type="email" id="newsletterEmail" placeholder="Email" required />
+                  <button type="submit" title="Submit" id="newsletterBtn">&#8594;</button>
+                </form>
+                <!-- Newsletter Messages -->
+                <div id="newsletterMessage" style="display: none; margin-top: 12px;">
+                  <div id="newsletterSuccess" style="display: none; background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-left: 3px solid #277b52de; padding: 12px 16px; border-radius: 8px; box-shadow: 0 3px 12px rgba(39, 123, 82, 0.15); animation: newsletterSlideIn 0.3s ease-out;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                      <div style="width: 20px; height: 20px; background: #277b52de; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8em;">
+                        <i class="fa-solid fa-check"></i>
+                      </div>
+                      <div style="color: #277b52de; font-size: 0.9em; font-weight: 600;">Subscribed successfully!</div>
+                    </div>
+                  </div>
+                  <div id="newsletterError" style="display: none; background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%); border-left: 3px solid #e74c3c; padding: 12px 16px; border-radius: 8px; box-shadow: 0 3px 12px rgba(231, 76, 60, 0.15); animation: newsletterSlideIn 0.3s ease-out;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                      <div style="width: 20px; height: 20px; background: #e74c3c; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8em;">
+                        <i class="fa-solid fa-exclamation"></i>
+                      </div>
+                      <div style="color: #721c24; font-size: 0.9em; font-weight: 600;"><span id="newsletterErrorText">Failed to subscribe.</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="footerbottom">
+            <div class="footerbottomleft">
+              <p>copyrights@ djterry Designs.pk</p>
+            </div>
+            <div class="footerbottomright">
+              <div class="footerprivacy">
+                <p>Terms and Conditions</p>
+              </div>
+              <div class="footerpolicy">
+                <p>Policy and privacy</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+    <!-- EmailJS Script for Newsletter -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+      (function() {
+        // Initialize EmailJS with your public key
+        emailjs.init("rz1yGiALcja0sEHuC");
+      })();
+    </script>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const newsletterForm = document.getElementById('newsletterForm');
+        const newsletterEmail = document.getElementById('newsletterEmail');
+        const newsletterBtn = document.getElementById('newsletterBtn');
+        const newsletterMessage = document.getElementById('newsletterMessage');
+        const newsletterSuccess = document.getElementById('newsletterSuccess');
+        const newsletterError = document.getElementById('newsletterError');
+        const newsletterErrorText = document.getElementById('newsletterErrorText');
+        
+        // Newsletter form submission
+        newsletterForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const email = newsletterEmail.value.trim();
+          
+          // Validate email
+          if (!email) {
+            showNewsletterError('Please enter your email address.');
+            return;
+          }
+          
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            showNewsletterError('Please enter a valid email address.');
+            return;
+          }
+          
+          // Show loading state
+          newsletterBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+          newsletterBtn.disabled = true;
+          hideNewsletterMessages();
+          
+          // Prepare email template parameters
+          const templateParams = {
+            user_email: email,
+            subscription_date: new Date().toLocaleDateString(),
+            subscription_time: new Date().toLocaleTimeString()
+          };
+          
+          // Send newsletter subscription email
+          emailjs.send('service_m4c1dqb', 'template_1ayxyid', templateParams)
+            .then(function(response) {
+              console.log('NEWSLETTER SUCCESS!', response.status, response.text);
+              showNewsletterSuccess();
+              newsletterForm.reset();
+            }, function(error) {
+              console.log('NEWSLETTER FAILED...', error);
+              showNewsletterError('Failed to subscribe. Please try again later.');
+            })
+            .finally(function() {
+              // Reset button state
+              newsletterBtn.innerHTML = '&#8594;';
+              newsletterBtn.disabled = false;
+            });
+        });
+        
+        // Helper functions for newsletter
+        function showNewsletterSuccess() {
+          newsletterMessage.style.display = 'block';
+          newsletterSuccess.style.display = 'block';
+          newsletterError.style.display = 'none';
+          
+          // Auto-hide after 4 seconds
+          setTimeout(() => {
+            hideNewsletterMessages();
+          }, 4000);
+        }
+        
+        function showNewsletterError(message) {
+          newsletterMessage.style.display = 'block';
+          newsletterSuccess.style.display = 'none';
+          newsletterError.style.display = 'block';
+          newsletterErrorText.textContent = message;
+          
+          // Auto-hide after 4 seconds
+          setTimeout(() => {
+            hideNewsletterMessages();
+          }, 4000);
+        }
+        
+        function hideNewsletterMessages() {
+          const activeMessage = newsletterSuccess.style.display === 'block' ? newsletterSuccess : newsletterError;
+          activeMessage.classList.add('newsletter-slide-out');
+          
+          setTimeout(() => {
+            newsletterMessage.style.display = 'none';
+            newsletterSuccess.style.display = 'none';
+            newsletterError.style.display = 'none';
+            activeMessage.classList.remove('newsletter-slide-out');
+          }, 300);
+        }
+      });
+    </script>
+</body>
+</html>

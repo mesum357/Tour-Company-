@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Cars</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    *{
+      margin: 0%;
+      padding: 0%;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+    .allcarsheromain{
+      width: 100%;
+      height: 100vh;
+      background-image: url('/images/kia1.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: end;
+      flex-direction: column;
+    }
+    .allcarshero-contant{
+      width: 100%;
+      height: 55vh;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+    #set-hero-heading{
+      width: 100%;
+      height: 10vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #set-herocar-bold{
+      font-size: 44px;
+    }
+    .allcarshero-calander{
+      width: 100%;
+      height: 30vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .allcarsherocenter{
+      height: 18vh;
+      width: 75%;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      background-color: transparent;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(5px);
+      border-radius: 10px;
+      justify-content: space-between;
+    }
+    .allcarsherobox1{
+      width: 200px ;
+      display: flex;
+      gap: 10px;
+      flex-direction: column;
+      height: auto;
+    }
+    .allcarsherobox1text{
+      font-size: 14px;
+      font-weight: 600;
+      height: 5vh;
+      display: flex;
+      align-items: center;
+    }
+    .allcarsherobox1select{
+      height: 10vh;
+      
+      display: flex;
+      align-items: center;
+    }
+    @media screen and (max-width: 1177px) {
+      .allcarsherobox1select{
+        flex-wrap: wrap;
+      }
+
+      @media screen and (max-width: 985px) {
+        .allcarsherocenter{
+          height: auto;
+        }
+      }
+      @media screen and (max-width: 985px) {
+        .allcarsherobox1select{
+          height: auto;
+        }
+      }
+   
+
+    }
+    .allcarsherobox1select input{
+      width: 200px;
+      height: 34px;
+      outline: none;
+      border: none;
+      border-radius: 9px;
+      padding-left: 10px;
+    }
+    .allcarsherobox1button{
+      width: 130px;
+      height: 10vh;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+    }
+    .allcarsherobox1button button{
+      width: 120px;
+      border: none;
+      border-radius: 5px;
+      height: 34px;
+      background-color: #3467de;
+      color: #fff;
+      font-weight: 600;
+    }
+    /* Cars section CSS (from cars.css) */
+    .carsmain{
+      width: 100%;
+      height: auto ;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .carscenter{
+      width: 90%;
+      height: auto;
+    }
+    .carstopsection{
+      width: 100%;
+      height: 30vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .carstopleft{
+      font-size: 22px;
+      height: 13vh;
+      display: flex;
+      align-items: center;
+    }
+    .carstopright{
+      font-size: 15px;
+    }
+    .carsflters{
+      width: 100%;
+      height: 20vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .carsfiltercenter{
+      width: 70%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .carsall{
+      width: 100px;
+      cursor: pointer;
+      padding: 8px 12px;
+      transition: all 0.3s ease;
+    }
+    .carsall:hover {
+      color: #277b52de;
+      transition: all 0.3s ease;
+    }
+    .active-category {
+      text-decoration: underline;
+      font-weight: bold;
+      color:#277b52de;
+    }
+    .project-card{
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 30px;
+      padding-bottom: 20px;
+      row-gap: 30px;
+    }
+    .carsitem {
+      width: 340px;
+      min-width: 200px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px #0002;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      overflow: hidden;
+      margin-bottom: 18px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+    }
+    .carsitem:hover {
+      box-shadow: 0 16px 48px #277b5233;
+      transform: translateY(-4px) scale(1.03);
+    }
+    .carimage {
+      width: 100%;
+      height: 200px;
+      background: #e0eafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #set-carimage {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      transition: transform 0.2s;
+    }
+    .carsitem:hover #set-carimage {
+      transform: scale(1.045);
+    }
+    .portfolio-info {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 22px 18px 22px;
+      gap: 8px;
+      background: #fff;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      position: relative;
+      flex: 1 1 auto;
+      justify-content: flex-start;
+    }
+    #set-carname {
+      font-size: 1.22em;
+      font-weight: 800;
+      color: #1c3b35;
+      margin-bottom: 2px;
+      letter-spacing: 0.2px;
+    }
+    #set-carfacilities {
+      font-size: 1em;
+      color: #277b52de;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .carcard-rating {
+      font-size: 1.1em !important;
+      color: #f7b731;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .carcard-rating i {
+      color: #f7b731;
+      margin-right: 2px;
+    }
+    #set-carprice {
+      font-size: 1.09em;
+      font-weight: 700;
+      color: #3467de;
+      margin-bottom: 8px;
+    }
+    .book-now-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 12px 0;
+      border: none;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(90deg, #277b52de 0%, #3467de 100%);
+      color: #fff;
+      font-size: 1.08em;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #0001;
+      transition: background 0.2s, transform 0.2s;
+      letter-spacing: 0.5px;
+      z-index: 2;
+      display: block;
+      text-decoration: none !important;
+    }
+    .book-now-btn:hover {
+      background: linear-gradient(90deg, #3467de 0%, #277b52de 100%);
+      transform: scale(1.07);
+    }
+    @media (max-width: 1024px){
+      .carstopleft { font-size: 17px; }
+      .carstopright{ font-size: 14px; }
+      .project-card{ width: 100%; display: flex; flex-wrap: wrap; column-gap: 20px; padding-bottom: 20px; row-gap: 20px; }
+      .carsitem{ width: 98vw; min-width: 140px; height: auto; }
+      .carimage{ height: 120px; }
+      #set-carname{ font-size: 1em; }
+      #set-carfacilities{ font-size: 0.98em; }
+      .carcard-rating{ font-size: 1em !important; }
+      #set-carprice{ font-size: 1em; }
+      .portfolio-info{ padding: 12px 8px 8px 8px; }
+      .book-now-btn{ right: 8px; bottom: 8px; padding: 8px 18px; border-radius: 14px; font-size: 1em; }
+    }
+  </style>
+</head>
+<body>
+  <%- include("partials/header.ejs") %> 
+  <!-- Hero Section -->
+  <div class="allcarsheromain">
+    <div class="allcarshero-contant">
+      <p id="set-hero-heading"> Its time to go</p>
+      <h1 id="set-herocar-bold">
+        Don't just deam about it,plan it. <br /> Travel.
+      </h1>
+    </div>
+    <div class="allcarshero-calander">
+      <div class="allcarsherocenter">
+        <div class="allcarsherobox1">
+          <div class="allcarsherobox1text">Location</div>
+          <div class="allcarsherobox1select">
+            <input type="text" placeholder="Hunza" />
+          </div>
+        </div>
+        <div class="allcarsherobox1">
+          <div class="allcarsherobox1text">Check In | Check Out</div>
+          <div class="allcarsherobox1select">
+            <input type="date" placeholder="Check In" style="margin-right: 5px;" />
+            <input type="date" placeholder="Check Out" />
+          </div>
+        </div>
+        <div class="allcarsherobox1">
+          <div class="allcarsherobox1text">Guest</div>
+          <div class="allcarsherobox1select">
+            <input type="number" placeholder="5 person" />
+          </div>
+        </div>
+        <div class="allcarsherobox1button">
+          <button>Search</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cars Section -->
+  <div class="carsmain">
+    <div class="carscenter">
+      <div class="carstopsection">
+        <div class="carstopleft">
+          <h1>Recommended Car Rentals</h1>
+        </div>
+        <div class="carstopright">
+          <p>Service you can rely on No Cradit Card Fees Free Cancellation</p>
+        </div>
+      </div>
+      <div class="carsflters">
+        <div class="carsfiltercenter">
+          <div class="carsall active-category">Toyota</div>
+          <div class="carsall">Kia</div>
+          <div class="carsall">Honda</div>
+          <div class="carsall">Landcruser</div>
+          <div class="carsall">MG</div>
+          <div class="carsall">van</div>
+          <div class="carsall">See all</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <% if (recommendedCars && recommendedCars.length > 0) { %>
+          <% recommendedCars.forEach(function(car) { %>
+            <div class="carsitem">
+              <div class="carimage">
+                <img id="set-carimage" src="<%= car.image && car.image.startsWith('http') ? car.image : 'images/' + car.image %>" alt="<%= car.name %>" onerror="this.onerror=null;this.src='images/van1.jpg';" />
+              </div>
+              <div class="portfolio-info">
+                <h2 id="set-carname"><%= car.name %></h2>
+                <p id="set-carfacilities">AC/Wifi/Dinner</p>
+                <div class="carcard-rating">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                </div>
+                <p id="set-carprice">PKR <%= car.price %> per/person</p>
+                <a href="/car/<%= encodeURIComponent(car.name) %>/payment" class="book-now-btn">Book Now</a>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div style="grid-column: 1/-1; text-align: center; color: #888; font-size: 1.2em; padding: 40px 0;">No recommended cars found.</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxury Cars Section -->
+  <div class="carsmain">
+    <div class="carscenter">
+      <div class="carstopsection">
+        <div class="carstopleft">
+          <h1>Luxury Car Rentals</h1>
+        </div>
+        <div class="carstopright">
+          <p>Experience the ultimate in comfort and style with our luxury car rentals.</p>
+        </div>
+      </div>
+      <div class="carsflters">
+        <div class="carsfiltercenter">
+          <div class="carsall active-category">Luxury</div>
+          <div class="carsall">Toyota</div>
+          <div class="carsall">Kia</div>
+          <div class="carsall">Honda</div>
+          <div class="carsall">Landcruser</div>
+          <div class="carsall">MG</div>
+          <div class="carsall">van</div>
+          <div class="carsall">See all</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <% if (luxuryCars && luxuryCars.length > 0) { %>
+          <% luxuryCars.forEach(function(car) { %>
+            <div class="carsitem">
+              <div class="carimage">
+                <img id="set-carimage" src="<%= car.image && car.image.startsWith('http') ? car.image : 'images/' + car.image %>" alt="<%= car.name %>" onerror="this.onerror=null;this.src='images/van1.jpg';" />
+              </div>
+              <div class="portfolio-info">
+                <h2 id="set-carname"><%= car.name %></h2>
+                <p id="set-carfacilities">AC/Wifi/Dinner</p>
+                <div class="carcard-rating">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                </div>
+                <p id="set-carprice">PKR <%= car.price %> per/person</p>
+                <a href="/car/<%= encodeURIComponent(car.name) %>/payment" class="book-now-btn">Book Now</a>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div style="grid-column: 1/-1; text-align: center; color: #888; font-size: 1.2em; padding: 40px 0;">No luxury cars found.</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Five Star Cars Section -->
+  <div class="carsmain">
+    <div class="carscenter">
+      <div class="carstopsection">
+        <div class="carstopleft">
+          <h1>Five Star Car Rentals</h1>
+        </div>
+        <div class="carstopright">
+          <p>Every road trip starts with the right wheels - choose comfort, choose freedom</p>
+        </div>
+      </div>
+      <div class="carsflters">
+        <div class="carsfiltercenter">
+          <div class="carsall active-category">Honda</div>
+          <div class="carsall">Toyota</div>
+          <div class="carsall">Kia</div>
+          <div class="carsall">Landcruser</div>
+          <div class="carsall">MG</div>
+          <div class="carsall">van</div>
+          <div class="carsall">See all</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <% if (fivestarCars && fivestarCars.length > 0) { %>
+          <% fivestarCars.forEach(function(car) { %>
+            <div class="carsitem">
+              <div class="carimage">
+                <img id="set-carimage" src="<%= car.image && car.image.startsWith('http') ? car.image : 'images/' + car.image %>" alt="<%= car.name %>" onerror="this.onerror=null;this.src='images/van1.jpg';" />
+              </div>
+              <div class="portfolio-info">
+                <h2 id="set-carname"><%= car.name %></h2>
+                <p id="set-carfacilities">AC/Wifi/Dinner</p>
+                <div class="carcard-rating">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                </div>
+                <p id="set-carprice">PKR <%= car.price %> per/person</p>
+                <a href="/car/<%= encodeURIComponent(car.name) %>/payment" class="book-now-btn">Book Now</a>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div style="grid-column: 1/-1; text-align: center; color: #888; font-size: 1.2em; padding: 40px 0;">No five star cars found.</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popular Cars Section -->
+  <div class="carsmain">
+    <div class="carscenter">
+      <div class="carstopsection">
+        <div class="carstopleft">
+          <h1>Popular Car Rentals</h1>
+        </div>
+        <div class="carstopright">
+          <p>Every road trip starts with the right wheels - choose comfort, choose freedom</p>
+        </div>
+      </div>
+      <div class="carsflters">
+        <div class="carsfiltercenter">
+          <div class="carsall active-category">Toyota</div>
+          <div class="carsall">Kia</div>
+          <div class="carsall">Honda</div>
+          <div class="carsall">Landcruser</div>
+          <div class="carsall">MG</div>
+          <div class="carsall">van</div>
+          <div class="carsall">See all</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <% if (popularCars && popularCars.length > 0) { %>
+          <% popularCars.forEach(function(car) { %>
+            <div class="carsitem">
+              <div class="carimage">
+                <img id="set-carimage" src="<%= car.image && car.image.startsWith('http') ? car.image : 'images/' + car.image %>" alt="<%= car.name %>" onerror="this.onerror=null;this.src='images/van1.jpg';" />
+              </div>
+              <div class="portfolio-info">
+                <h2 id="set-carname"><%= car.name %></h2>
+                <p id="set-carfacilities">AC/Wifi/Dinner</p>
+                <div class="carcard-rating">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                </div>
+                <p id="set-carprice">PKR <%= car.price %> per/person</p>
+                <a href="/car/<%= encodeURIComponent(car.name) %>/payment" class="book-now-btn">Book Now</a>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div style="grid-column: 1/-1; text-align: center; color: #888; font-size: 1.2em; padding: 40px 0;">No popular cars found.</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+  <%- include("partials/footer") %> 
+
+  <script src="/js/index.js"></script>
+</body>
+</html> 

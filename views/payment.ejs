@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay for <%= hotel.name %></title>
+  <link rel="stylesheet" href="/css/index.css">
+  <script src="https://js.stripe.com/v3/"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+      margin: 0;
+      min-height: 100vh;
+    }
+    .payment-main {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 80px;
+    }
+    .payment-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(60, 60, 120, 0.12);
+      max-width: 420px;
+      width: 100%;
+      padding: 0 0 32px 0;
+      overflow: hidden;
+    }
+    .payment-header {
+      background: linear-gradient(90deg, #277b52de 0%, #1c3b35 100%);
+      color: #fff;
+      padding: 32px 32px 18px 32px;
+      border-bottom: 1px solid #eaeaea;
+      text-align: center;
+    }
+    .payment-header h2 {
+      margin: 0 0 8px 0;
+      font-size: 2em;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .payment-header .hotel-location {
+      font-size: 1.1em;
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+    .payment-summary {
+      background: #f7fafd;
+      border-radius: 12px;
+      margin: 24px 32px 0 32px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px #0001;
+      font-size: 1.05em;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .payment-summary .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .payment-summary .summary-label {
+      color: #888;
+      font-weight: 500;
+    }
+    .payment-summary .summary-value {
+      font-weight: 600;
+      color: #222;
+    }
+    .payment-form {
+      margin: 28px 32px 0 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .payment-form label {
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: #1c3b35;
+    }
+    .payment-form input {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #d1e3f3;
+      font-size: 1em;
+      outline: none;
+      background: #f7fafd;
+      transition: border 0.2s;
+    }
+    .payment-form input:focus {
+      border: 1.5px solid #277b52de;
+      background: #fff;
+    }
+    .payment-form button {
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, #277b52de 0%, #1c3b35 100%);
+      color: #fff;
+      font-size: 1.15em;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #0001;
+      transition: background 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .payment-form button:hover {
+      background: linear-gradient(90deg, #1c3b35 0%, #277b52de 100%);
+    }
+    .stripe-logo {
+      margin-top: 24px;
+      text-align: center;
+    }
+    .stripe-logo img {
+      height: 36px;
+      opacity: 0.8;
+    }
+    .error-message {
+      color: #e74c3c;
+      margin-bottom: 10px;
+      text-align: center;
+      font-weight: 500;
+    }
+    @media (max-width: 600px) {
+      .payment-card, .payment-summary, .payment-form {
+        margin: 0 6px !important;
+        padding: 12px !important;
+      }
+      .payment-header {
+        padding: 18px 6px 12px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <% let summaryLabel = (hotel.location && hotel.location === 'Car Rental') ? 'Car' : 'Hotel'; %>
+  <div class="payment-main">
+    <div class="payment-card">
+      <div class="payment-header">
+        <h2><%= hotel.name %></h2>
+        <div class="hotel-location"><i class="fa fa-map-marker"></i> <%= hotel.location %></div>
+        <div style="font-size:1.1em; margin-top:8px;">Pay securely for your stay</div>
+      </div>
+      <div class="payment-summary" id="summaryBox">
+        <div class="summary-row">
+           <span class="summary-label"><%= summaryLabel %></span><span class="summary-value"><%= hotel.name %></span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Location</span>
+          <span class="summary-value"><%= hotel.location %></span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Date</span>
+          <span class="summary-value" id="summaryDate">-</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">People</span>
+          <span class="summary-value" id="summaryPeople">1</span>
+        </div>
+        <div class="summary-row" style="font-size:1.15em;">
+          <span class="summary-label">Total</span>
+          <span class="summary-value" id="summaryTotal">PKR <%= hotel.price %></span>
+        </div>
+      </div>
+      <form id="paymentForm" class="payment-form">
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" required>
+        <label for="people">Number of People</label>
+        <input type="number" id="people" name="people" min="1" value="1" required>
+        <input type="hidden" id="hotelName" value="<%= hotel.name %>">
+        <button type="submit">Pay with Card (Visa/Mastercard)</button>
+        <div class="error-message" id="errorMsg"></div>
+      </form>
+      <div class="stripe-logo">
+        <img src="https://stripe.com/img/v3/newsroom/social.png" alt="Powered by Stripe">
+      </div>
+    </div>
+  </div>
+  <script src="https://kit.fontawesome.com/7b2b2c7e3c.js" crossorigin="anonymous"></script>
+  <script>
+    const stripe = Stripe('<%= process.env.STRIPE_PUBLISHABLE_KEY %>');
+    const form = document.getElementById('paymentForm');
+    const errorMsg = document.getElementById('errorMsg');
+    const summaryDate = document.getElementById('summaryDate');
+    const summaryPeople = document.getElementById('summaryPeople');
+    const summaryTotal = document.getElementById('summaryTotal');
+    const pricePerPerson = <%= hotel.price %>;
+    // Update summary on input
+    document.getElementById('date').addEventListener('input', function() {
+      summaryDate.textContent = this.value || '-';
+    });
+    document.getElementById('people').addEventListener('input', function() {
+      summaryPeople.textContent = this.value;
+      summaryTotal.textContent = 'PKR ' + (this.value * pricePerPerson);
+    });
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      errorMsg.textContent = '';
+      const hotelName = document.getElementById('hotelName').value;
+      const date = document.getElementById('date').value;
+      const people = document.getElementById('people').value;
+      try {
+        const res = await fetch('/create-checkout-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ hotelName, date, people })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Payment error');
+        const result = await stripe.redirectToCheckout({ sessionId: data.id });
+        if (result.error) errorMsg.textContent = result.error.message;
+      } catch (err) {
+        errorMsg.textContent = err.message;
+      }
+    });
+    // Set initial summary
+    summaryDate.textContent = document.getElementById('date').value || '-';
+    summaryPeople.textContent = document.getElementById('people').value;
+    summaryTotal.textContent = 'PKR ' + (document.getElementById('people').value * pricePerPerson);
+  </script>
+</body>
+</html> 

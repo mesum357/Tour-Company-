@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      background: #f7fafd;
+    }
+    .contactmain {
+      width: 100%;
+      min-height: 28vh;
+      background-image: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2)), url('images/hero1.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2.2em;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px #0008;
+    }
+    .contactsection {
+      width: 100%;
+      min-height: 60vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: #f7fafd;
+      padding: 32px 0 40px 0;
+    }
+    .contactcenter {
+      width: 100%;
+      max-width: 980px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px #0002;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 32px 28px;
+      gap: 32px;
+    }
+    .contactleft {
+      flex: 1 1 260px;
+      min-width: 220px;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 18px;
+      padding-right: 12px;
+    }
+    .contactleftfirst {
+      font-size: 1.4em;
+      font-weight: 700;
+      color: #1c3b35;
+      margin-bottom: 2px;
+    }
+    .contactleftsecond {
+      font-size: 1em;
+      color: #555;
+      margin-bottom: 8px;
+    }
+    .contactlefticonsection {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 2px;
+    }
+    .contactlefticon {
+      width: 38px;
+      height: 38px;
+      font-size: 1.3em;
+      color: #277b52de;
+      background: #e0eafc;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px #0001;
+    }
+    .contactleftnumber {
+      font-size: 1em;
+      font-weight: 500;
+      color: #403d3d;
+      word-break: break-all;
+    }
+    .contactright {
+      flex: 2 1 320px;
+      min-width: 220px;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-left: 12px;
+    }
+    .contactrightbox1, .contactrightbox2 {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .contactrightname {
+      font-weight: 600;
+      font-size: 1.08em;
+      color: #1c3b35;
+      margin-bottom: 2px;
+    }
+    .contactrightinput input, .contactrightinput textarea {
+      width: 100%;
+      outline: none;
+      border: none;
+      border-bottom: 2px solid #e0eafc;
+      font-size: 1em;
+      background: #f7fafd;
+      padding: 8px 0 8px 4px;
+      border-radius: 0;
+      transition: border 0.2s, background 0.2s;
+      margin-bottom: 2px;
+    }
+    .contactrightinput input:focus, .contactrightinput textarea:focus {
+      border-bottom: 2px solid #277b52de;
+      background: #fff;
+    }
+    #set-contact-textarea {
+      min-height: 90px;
+      max-height: 180px;
+      resize: vertical;
+      background: #f7fafd;
+      border: none;
+      border-bottom: 2px solid #e0eafc;
+      padding: 10px 0 10px 4px;
+      font-size: 1em;
+      outline: none;
+      transition: border 0.2s, background 0.2s;
+    }
+    #set-contact-textarea:focus {
+      border-bottom: 2px solid #277b52de;
+      background: #fff;
+    }
+    .contactbutton {
+      width: 100%;
+      display: flex;
+      align-items: end;
+      justify-content: end;
+      margin-top: 8px;
+    }
+    .contactbutton button {
+      min-width: 160px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #277b52de 0%, #1c3b35 100%);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 24px;
+      font-size: 1.08em;
+      font-weight: 600;
+      box-shadow: 0 2px 8px #277b5211;
+      gap: 10px;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .contactbutton button:hover {
+      background: linear-gradient(90deg, #1c3b35 0%, #277b52de 100%);
+      box-shadow: 0 4px 16px #277b5233;
+    }
+    @media (max-width: 900px) {
+      .contactcenter { flex-direction: column; align-items: stretch; padding: 18px 6px; gap: 18px; }
+      .contactleft, .contactright { max-width: 100%; padding: 0; }
+    }
+    @media (max-width: 600px) {
+      .contactmain { font-size: 1.2em; min-height: 18vh; }
+      .contactcenter { padding: 8px 2px; border-radius: 10px; }
+      .contactleftfirst { font-size: 1.1em; }
+      .contactlefticon { width: 32px; height: 32px; font-size: 1em; }
+      .contactrightname { font-size: 1em; }
+      .contactbutton button { min-width: 120px; height: 38px; font-size: 0.98em; }
+    }
+    @media (max-width: 700px) {
+      .destination-hotel-list { gap: 10px; }
+      .destination-hotel-card { width: 98vw; min-width: 120px; }
+      .destination-hotel-img { height: 100px; }
+    }
+    
+    /* Message Animations */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes slideOut {
+      from {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+    }
+    
+    .message-slide-out {
+      animation: slideOut 0.3s ease-in forwards;
+    }
+  </style>
+</head>
+<body>
+  <%- include('partials/header') %>
+  <div class="contactmain">
+    <h1>Contact</h1>
+  </div>
+  <div class="contactsection">
+    <div class="contactcenter">
+      <div class="contactleft">
+        <div class="contactleftfirst">
+          Contact Information
+        </div>
+        <div class="contactleftsecond">
+          Fill up the form and our team will get back to you within 24 hours
+        </div>
+        <div class="contactlefticonsection">
+          <div class="contactlefticon"><i class="fa-solid fa-phone"></i></div>
+          <div class="contactleftnumber">+1 4324 76849</div>
+        </div>
+        <div class="contactlefticonsection">
+          <div class="contactlefticon"><i class="fa-solid fa-envelope"></i></div>
+          <div class="contactleftnumber">smarttrevels@support.info</div>
+        </div>
+        <div class="contactlefticonsection">
+          <div class="contactlefticon"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="contactleftnumber">105 Street, Islamabad - PK</div>
+        </div>
+      </div>
+      <div class="contactright">
+        <form id="contactForm">
+          <div class="contactrightbox1">
+            <div class="contactrightname">Your Name</div>
+            <div class="contactrightinput" style="display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-user" style="color:#277b52de; font-size:1.1em;"></i>
+              <input type="text" name="user_name" placeholder="Rashid Lateef" required />
+            </div>
+          </div>
+          <div class="contactrightbox1">
+            <div class="contactrightname">Email</div>
+            <div class="contactrightinput" style="display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-envelope" style="color:#277b52de; font-size:1.1em;"></i>
+              <input type="email" name="user_email" placeholder="Example@gmail.com" required />
+            </div>
+          </div>
+          <div class="contactrightbox1">
+            <div class="contactrightname">Phone Number</div>
+            <div class="contactrightinput" style="display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-phone" style="color:#277b52de; font-size:1.1em;"></i>
+              <input type="tel" name="user_phone" placeholder="**********" required />
+            </div>
+          </div>
+          <div class="contactrightbox2">
+            <div class="contactrightname">Message the Host <span style="font-weight:400;color:#888;font-size:0.95em;">(optional)</span></div>
+            <div class="contactrightinput" style="display: flex; align-items: flex-start; gap: 8px;">
+              <i class="fa-solid fa-comment-dots" style="color:#277b52de; font-size:1.1em; margin-top:8px;"></i>
+              <textarea name="user_message" placeholder="Write your message here" id="set-contact-textarea"></textarea>
+            </div>
+          </div>
+          <div class="contactbutton">
+            <button type="submit" id="submitBtn"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+          </div>
+        </form>
+        
+        <!-- Success/Error Messages -->
+        <div id="messageContainer" style="display: none; margin-top: 20px;">
+          <div id="successMessage" style="display: none; background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-left: 4px solid #277b52de; padding: 16px 20px; border-radius: 12px; box-shadow: 0 4px 16px rgba(39, 123, 82, 0.15); animation: slideIn 0.3s ease-out;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 24px; height: 24px; background: #277b52de; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.9em;">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div>
+                <div style="font-weight: 700; color: #1c3b35; font-size: 1.05em; margin-bottom: 2px;">Success!</div>
+                <div style="color: #277b52de; font-size: 0.95em;">Message sent successfully! We'll get back to you soon.</div>
+              </div>
+            </div>
+          </div>
+          <div id="errorMessage" style="display: none; background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%); border-left: 4px solid #e74c3c; padding: 16px 20px; border-radius: 12px; box-shadow: 0 4px 16px rgba(231, 76, 60, 0.15); animation: slideIn 0.3s ease-out;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 24px; height: 24px; background: #e74c3c; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.9em;">
+                <i class="fa-solid fa-exclamation"></i>
+              </div>
+              <div>
+                <div style="font-weight: 700; color: #721c24; font-size: 1.05em; margin-bottom: 2px;">Error</div>
+                <div style="color: #721c24; font-size: 0.95em;"><span id="errorText">Failed to send message. Please try again.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- EmailJS Script -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function() {
+      // Initialize EmailJS with your public key
+      emailjs.init("rz1yGiALcja0sEHuC"); // Replace with your actual EmailJS public key
+    })();
+  </script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const contactForm = document.getElementById('contactForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const messageContainer = document.getElementById('messageContainer');
+      const successMessage = document.getElementById('successMessage');
+      const errorMessage = document.getElementById('errorMessage');
+      const errorText = document.getElementById('errorText');
+      
+      // Form submission handler
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = new FormData(contactForm);
+        const templateParams = {
+          user_name: formData.get('user_name'),
+          user_email: formData.get('user_email'),
+          user_phone: formData.get('user_phone'),
+          user_message: formData.get('user_message') || 'No message provided'
+        };
+        
+        // Validate form
+        if (!templateParams.user_name.trim() || !templateParams.user_email.trim() || !templateParams.user_phone.trim()) {
+          showError('Please fill in all required fields.');
+          return;
+        }
+        
+        // Validate email format
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(templateParams.user_email)) {
+          showError('Please enter a valid email address.');
+          return;
+        }
+        
+        // Show loading state
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+        submitBtn.disabled = true;
+        hideMessages();
+        
+        // Send email using EmailJS
+        emailjs.send('service_m4c1dqb', 'template_kcn89dd', templateParams)
+          .then(function(response) {
+            console.log('SUCCESS!', response.status, response.text);
+            showSuccess();
+            contactForm.reset();
+          }, function(error) {
+            console.log('FAILED...', error);
+            showError('Failed to send message. Please try again later.');
+          })
+          .finally(function() {
+            // Reset button state
+            submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+            submitBtn.disabled = false;
+          });
+      });
+      
+      // Helper functions
+      function showSuccess() {
+        messageContainer.style.display = 'block';
+        successMessage.style.display = 'block';
+        errorMessage.style.display = 'none';
+        
+        // Auto-hide after 5 seconds
+        setTimeout(() => {
+          hideMessages();
+        }, 5000);
+      }
+      
+      function showError(message) {
+        messageContainer.style.display = 'block';
+        successMessage.style.display = 'none';
+        errorMessage.style.display = 'block';
+        errorText.textContent = message;
+        
+        // Auto-hide after 5 seconds
+        setTimeout(() => {
+          hideMessages();
+        }, 5000);
+      }
+      
+      function hideMessages() {
+        const activeMessage = successMessage.style.display === 'block' ? successMessage : errorMessage;
+        activeMessage.classList.add('message-slide-out');
+        
+        setTimeout(() => {
+          messageContainer.style.display = 'none';
+          successMessage.style.display = 'none';
+          errorMessage.style.display = 'none';
+          activeMessage.classList.remove('message-slide-out');
+        }, 300);
+      }
+    });
+  </script>
+  
+  <%- include("partials/footer") %>
+</body>
+</html> 

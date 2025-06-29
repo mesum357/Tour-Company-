@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navcenter">
+          <div class="navbar-logo">
+            <a href="/">
+              <img id="set-logo" src="/images/Smart-Travel2.png" alt="Logo" />
+            </a>
+          </div>
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="nav-container">
+            <div class="navbar-links">
+              <a href="/">Hotels</a>
+              <a href="/cars">Car</a>
+              <a href="/contact"> Contact</a>
+              <a href="/shareRide"> Share Your Ride</a>
+              <a href="/discover"> Discover</a>
+              <a href="/destination"> Destination</a>
+            </div>
+            <div class="navbar-btn">
+              <a href="/login" class="login-btn<% if (value === 1) { %> hide<% } %>">Login</a>
+              <a href="/register" class="signup-btn<% if (value === 1) { %> hide<% } %>">Sign Up</a>
+              <% if(value === 0){ %>
+                <div class="modal-overlay">
+                 <div class="modal-content">
+                   <button class="close-button">&times;</button>
+                   <h2>Login</h2>
+                   <form method="post" action="/login">
+                     <div class="form-group">
+                       <label>Email</label>
+                       <input type="email" name="username" required placeholder="Enter your email" />
+                     </div>
+                     <div class="form-group">
+                       <label>Password</label>
+                       <input type="password" name="password" required placeholder="Enter your password" />
+                     </div>
+                     <button type="submit" class="submit-button">Login</button>
+                   </form>
+                   <div class="divider"><span>OR</span></div>
+                   <a class="google-button" href="/auth/google"><i class="fa-brands fa-google" style="color:#4285F4; font-size:1.1em; margin-right:7px;"></i>Continue with Google</a>
+                   <p class="toggle-auth">
+                     Don't have an account? <span>Sign up</span>
+                   </p>
+                 </div>
+               </div>
+               <!-- Static Auth Modal (Sign Up view by default) -->
+               <div class="modal-overlay">
+                 <div class="modal-content">
+                   <button class="close-button">&times;</button>
+                   <h2>Sign Up</h2>
+                   <form method="post" action="/register">
+                     <div class="form-group">
+                       <label>Email</label>
+                       <input type="email" name="username" required placeholder="Enter your email" />
+                     </div>
+                     <div class="form-group">
+                       <label>Password</label>
+                       <input type="password" name="password" required placeholder="Enter your password" />
+                     </div>
+                     <button type="submit" class="submit-button">Login</button>
+                   </form>
+                   <div class="divider"><span>OR</span></div>
+                   <a class="google-button" href="/auth/google"><i class="fa-brands fa-google" style="color:#4285F4; font-size:1.1em; margin-right:7px;"></i>Continue with Google</a>
+                   <p class="toggle-auth2" style="cursor: pointer;">
+                     Don't have an account? <span>Sign In</span>
+                   </p>
+                 </div>
+               </div>
+             
+           
+         
+         <% } else if (value === 1){ %>
+           <style>
+       
+         .hide{
+           display: none;
+         }
+         
+         .profile-section {
+           display: flex;
+           align-items: center;
+           gap: 20px;
+           cursor: pointer;
+           transition: all 0.3s ease;
+         }
+         
+         .profile-section:hover {
+           transform: translateY(-2px);
+         }
+         
+         .profile-popup {
+           position: fixed;
+           top: 0;
+           left: 0;
+           right: 0;
+           bottom: 0;
+           background-color: rgba(0, 0, 0, 0.5);
+           display: none;
+           justify-content: center;
+           align-items: center;
+           z-index: 2000;
+         }
+         
+         .profile-popup.show {
+           display: flex;
+         }
+         
+         .profile-content {
+           background-color: white;
+           padding: 30px;
+           border-radius: 15px;
+           width: 500px;
+           max-width: 90%;
+           max-height: 80vh;
+           overflow-y: auto;
+           position: relative;
+           box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+           animation: modalFadeIn 0.3s ease;
+         }
+         
+         .profile-header {
+           display: flex;
+           align-items: center;
+           justify-content: space-between;
+           margin-bottom: 25px;
+           padding-bottom: 15px;
+           border-bottom: 2px solid #f0f0f0;
+         }
+         
+         .profile-header h2 {
+           margin: 0;
+           color: #333;
+           font-size: 1.8em;
+         }
+         
+         .close-profile {
+           background: none;
+           border: none;
+           font-size: 24px;
+           cursor: pointer;
+           color: #666;
+           transition: color 0.3s ease;
+         }
+         
+         .close-profile:hover {
+           color: #4CAF50;
+         }
+         
+         .profile-tabs {
+           display: flex;
+           margin-bottom: 25px;
+           border-bottom: 2px solid #f0f0f0;
+         }
+         
+         .profile-tab {
+           padding: 12px 20px;
+           background: none;
+           border: none;
+           cursor: pointer;
+           font-size: 16px;
+           font-weight: 500;
+           color: #666;
+           transition: all 0.3s ease;
+           border-bottom: 3px solid transparent;
+         }
+         
+         .profile-tab.active {
+           color: #4CAF50;
+           border-bottom-color: #4CAF50;
+         }
+         
+         .profile-tab:hover {
+           color: #4CAF50;
+         }
+         
+         .tab-content {
+           display: none;
+         }
+         
+         .tab-content.active {
+           display: block;
+         }
+         
+         .profile-form {
+           display: flex;
+           flex-direction: column;
+           gap: 20px;
+         }
+         
+         .form-group {
+           display: flex;
+           flex-direction: column;
+           gap: 8px;
+         }
+         
+         .form-group label {
+           font-weight: 500;
+           color: #333;
+           font-size: 14px;
+         }
+         
+         .form-group input {
+           padding: 12px;
+           border: 2px solid #e1e5e9;
+           border-radius: 8px;
+           font-size: 16px;
+           transition: all 0.3s ease;
+         }
+         
+         .form-group input:focus {
+           border-color: #4CAF50;
+           outline: none;
+           box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+         }
+         
+         .save-btn {
+           padding: 12px 24px;
+           background: linear-gradient(135deg, #1c3b35, #277b52de);
+           color: white;
+           border: none;
+           border-radius: 8px;
+           font-size: 16px;
+           font-weight: 600;
+           cursor: pointer;
+           transition: all 0.3s ease;
+           margin-top: 10px;
+         }
+         
+         .save-btn:hover {
+           background: linear-gradient(135deg, #277b52de, #1c3b35);
+           transform: translateY(-2px);
+         }
+         
+         .orders-list {
+           display: flex;
+           flex-direction: column;
+           gap: 15px;
+         }
+         
+         .order-item {
+           background: #f8f9fa;
+           border-radius: 10px;
+           padding: 15px;
+           border-left: 4px solid #4CAF50;
+         }
+         
+         .order-header {
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+           margin-bottom: 10px;
+         }
+         
+         .order-id {
+           font-weight: 600;
+           color: #333;
+           font-size: 14px;
+         }
+         
+         .order-status {
+           background: #4CAF50;
+           color: white;
+           padding: 4px 8px;
+           border-radius: 12px;
+           font-size: 12px;
+           font-weight: 500;
+         }
+         
+         .order-details {
+           display: flex;
+           flex-direction: column;
+           gap: 5px;
+           font-size: 14px;
+           color: #666;
+         }
+         
+         .order-amount {
+           font-weight: 600;
+           color: #333;
+         }
+         
+         .no-orders {
+           text-align: center;
+           color: #666;
+           padding: 40px 20px;
+           font-style: italic;
+         }
+         
+         .receipt-popup {
+           position: fixed;
+           top: 0;
+           left: 0;
+           right: 0;
+           bottom: 0;
+           background-color: rgba(0, 0, 0, 0.5);
+           display: none;
+           justify-content: center;
+           align-items: center;
+           z-index: 3000;
+         }
+         
+         .receipt-popup.show {
+           display: flex;
+         }
+         
+         .receipt-content {
+           background-color: white;
+           padding: 0;
+           border-radius: 15px;
+           width: 600px;
+           max-width: 90%;
+           max-height: 90vh;
+           overflow-y: auto;
+           position: relative;
+           box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+           animation: modalFadeIn 0.3s ease;
+         }
+         
+         .receipt-header {
+           background: linear-gradient(135deg, #1c3b35, #277b52de);
+           color: white;
+           padding: 25px 30px;
+           border-radius: 15px 15px 0 0;
+           text-align: center;
+         }
+         
+         .receipt-header h2 {
+           margin: 0 0 5px 0;
+           font-size: 1.8em;
+         }
+         
+         .receipt-header p {
+           margin: 0;
+           opacity: 0.9;
+           font-size: 1.1em;
+         }
+         
+         .receipt-body {
+           padding: 30px;
+         }
+         
+         .receipt-section {
+           margin-bottom: 25px;
+         }
+         
+         .receipt-section h3 {
+           color: #333;
+           margin-bottom: 15px;
+           font-size: 1.2em;
+           border-bottom: 2px solid #f0f0f0;
+           padding-bottom: 8px;
+         }
+         
+         .receipt-row {
+           display: flex;
+           justify-content: space-between;
+           margin-bottom: 10px;
+           padding: 8px 0;
+         }
+         
+         .receipt-label {
+           font-weight: 500;
+           color: #666;
+         }
+         
+         .receipt-value {
+           font-weight: 600;
+           color: #333;
+         }
+         
+         .receipt-total {
+           background: #f8f9fa;
+           padding: 20px;
+           border-radius: 10px;
+           margin-top: 20px;
+           border-left: 4px solid #4CAF50;
+         }
+         
+         .receipt-total .receipt-row {
+           font-size: 1.1em;
+         }
+         
+         .receipt-total .receipt-value {
+           color: #4CAF50;
+           font-size: 1.2em;
+         }
+         
+         .receipt-actions {
+           display: flex;
+           gap: 15px;
+           margin-top: 25px;
+           justify-content: center;
+         }
+         
+         .receipt-btn {
+           padding: 12px 24px;
+           border: none;
+           border-radius: 8px;
+           font-size: 16px;
+           font-weight: 600;
+           cursor: pointer;
+           transition: all 0.3s ease;
+           display: flex;
+           align-items: center;
+           gap: 8px;
+         }
+         
+         .download-btn {
+           background: linear-gradient(135deg, #4CAF50, #45a049);
+           color: white;
+         }
+         
+         .download-btn:hover {
+           background: linear-gradient(135deg, #45a049, #4CAF50);
+           transform: translateY(-2px);
+         }
+         
+         .close-receipt-btn {
+           background: #f8f9fa;
+           color: #666;
+           border: 2px solid #e1e5e9;
+         }
+         
+         .close-receipt-btn:hover {
+           background: #e9ecef;
+           color: #333;
+         }
+         
+         .close-receipt {
+           position: absolute;
+           top: 15px;
+           right: 15px;
+           background: rgba(255, 255, 255, 0.2);
+           border: none;
+           color: white;
+           font-size: 20px;
+           cursor: pointer;
+           border-radius: 50%;
+           width: 35px;
+           height: 35px;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           transition: all 0.3s ease;
+         }
+         
+         .close-receipt:hover {
+           background: rgba(255, 255, 255, 0.3);
+         }
+         
+         .order-item {
+           background: #f8f9fa;
+           border-radius: 10px;
+           padding: 15px;
+           border-left: 4px solid #4CAF50;
+           cursor: pointer;
+           transition: all 0.3s ease;
+         }
+         
+         .order-item:hover {
+           transform: translateY(-2px);
+           box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+         }
+         
+         @media (max-width: 600px) {
+           .profile-content {
+             padding: 20px;
+             margin: 20px;
+           }
+           
+           .profile-header h2 {
+             font-size: 1.5em;
+           }
+           
+           .receipt-content {
+             margin: 20px;
+             width: 95%;
+           }
+           
+           .receipt-header {
+             padding: 20px;
+           }
+           
+           .receipt-body {
+             padding: 20px;
+           }
+           
+           .receipt-actions {
+             flex-direction: column;
+           }
+         }
+         
+           </style>
+         <div class="profile-section" onclick="toggleProfilePopup()">
+           <% if (typeof data !== 'undefined' && data && data.username) { %>
+             <h4 style="color: white;"><%= data.username %></h4>
+             <div class="profile" style="height: 40px; width: 40px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-size: 1.5em; font-weight: bold; color: #277b52de;">
+               <%= data.username[0].toUpperCase() %>
+             </div>
+           <% } %>
+         </div>
+         
+         <!-- Profile Popup -->
+         <div class="profile-popup" id="profilePopup">
+           <div class="profile-content">
+             <div class="profile-header">
+               <h2>My Profile</h2>
+               <button class="close-profile" onclick="toggleProfilePopup()">&times;</button>
+             </div>
+             
+             <div class="profile-tabs">
+               <button class="profile-tab active" onclick="switchTab('profile')">Profile</button>
+               <button class="profile-tab" onclick="switchTab('orders')">My Orders</button>
+             </div>
+             
+             <!-- Profile Tab -->
+             <div class="tab-content active" id="profileTab">
+               <form class="profile-form" id="profileForm">
+                 <div class="form-group">
+                   <label for="editUsername">Email</label>
+                   <input type="email" id="editUsername" name="username" value="<%= data.username %>" required>
+                 </div>
+                 <div class="form-group">
+                   <label for="newPassword">New Password (leave blank to keep current)</label>
+                   <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password">
+                 </div>
+                 <div class="form-group">
+                   <label for="confirmNewPassword">Confirm New Password</label>
+                   <input type="password" id="confirmNewPassword" name="confirmNewPassword" placeholder="Confirm new password">
+                 </div>
+                 <button type="submit" class="save-btn">
+                   <i class="fas fa-save"></i> Save Changes
+                 </button>
+               </form>
+             </div>
+             
+             <!-- Orders Tab -->
+             <div class="tab-content" id="ordersTab">
+               <div class="orders-list" id="ordersList">
+                 <div class="no-orders">
+                   <i class="fas fa-shopping-bag" style="font-size: 2em; color: #ccc; margin-bottom: 10px;"></i>
+                   <p>No orders yet</p>
+                   <p>Your booking history will appear here</p>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         
+         <!-- Receipt Popup -->
+         <div class="receipt-popup" id="receiptPopup">
+           <div class="receipt-content">
+             <button class="close-receipt" onclick="closeReceipt()">&times;</button>
+             <div class="receipt-header">
+               <h2>Booking Receipt</h2>
+               <p>Smart Travel - Your Journey Partner</p>
+             </div>
+             <div class="receipt-body" id="receiptBody">
+               <!-- Receipt content will be populated here -->
+             </div>
+           </div>
+         </div>
+         
+         <script>
+           function toggleProfilePopup() {
+             const popup = document.getElementById('profilePopup');
+             popup.classList.toggle('show');
+             
+             if (popup.classList.contains('show')) {
+               // Load orders when popup opens
+               loadOrders();
+             }
+           }
+           
+           function switchTab(tabName) {
+             // Remove active class from all tabs and contents
+             document.querySelectorAll('.profile-tab').forEach(tab => tab.classList.remove('active'));
+             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+             
+             // Add active class to clicked tab and corresponding content
+             document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add('active');
+             document.getElementById(tabName + 'Tab').classList.add('active');
+           }
+           
+           function loadOrders() {
+             // Fetch orders from the backend
+             fetch('/api/orders')
+               .then(response => response.json())
+               .then(orders => {
+                 const ordersList = document.getElementById('ordersList');
+                 
+                 if (orders.length === 0) {
+                   ordersList.innerHTML = `
+                     <div class="no-orders">
+                       <i class="fas fa-shopping-bag" style="font-size: 2em; color: #ccc; margin-bottom: 10px;"></i>
+                       <p>No orders yet</p>
+                       <p>Your booking history will appear here</p>
+                     </div>
+                   `;
+                   return;
+                 }
+                 
+                 ordersList.innerHTML = orders.map(order => `
+                   <div class="order-item" onclick="showReceipt(${JSON.stringify(order).replace(/"/g, '&quot;')})">
+                     <div class="order-header">
+                       <span class="order-id">${order.bookingId}</span>
+                       <span class="order-status">${order.status}</span>
+                     </div>
+                     <div class="order-details">
+                       <div><strong>${order.itemName}</strong> (${order.itemType === 'hotel' ? 'Hotel' : 'Car Rental'})</div>
+                       <div>Date: ${order.date}</div>
+                       <div>People: ${order.people}</div>
+                       <div class="order-amount">Amount: PKR ${order.amount}</div>
+                       <div style="font-size: 12px; color: #999;">Booked on: ${new Date(order.createdAt).toLocaleDateString()}</div>
+                     </div>
+                   </div>
+                 `).join('');
+               })
+               .catch(error => {
+                 console.error('Error loading orders:', error);
+                 const ordersList = document.getElementById('ordersList');
+                 ordersList.innerHTML = `
+                   <div class="no-orders">
+                     <i class="fas fa-exclamation-triangle" style="font-size: 2em; color: #ff6b6b; margin-bottom: 10px;"></i>
+                     <p>Failed to load orders</p>
+                     <p>Please try again later</p>
+                   </div>
+                 `;
+               });
+           }
+           
+           function showReceipt(order) {
+             const receiptBody = document.getElementById('receiptBody');
+             const bookingDate = new Date(order.createdAt).toLocaleDateString('en-US', {
+               year: 'numeric',
+               month: 'long',
+               day: 'numeric'
+             });
+             
+             receiptBody.innerHTML = `
+               <div class="receipt-section">
+                 <h3>Booking Information</h3>
+                 <div class="receipt-row">
+                   <span class="receipt-label">Booking ID:</span>
+                   <span class="receipt-value">${order.bookingId}</span>
+                 </div>
+                 <div class="receipt-row">
+                   <span class="receipt-label">Booking Date:</span>
+                   <span class="receipt-value">${bookingDate}</span>
+                 </div>
+                 <div class="receipt-row">
+                   <span class="receipt-label">Status:</span>
+                   <span class="receipt-value" style="color: #4CAF50;">${order.status}</span>
+                 </div>
+               </div>
+               
+               <div class="receipt-section">
+                 <h3>Service Details</h3>
+                 <div class="receipt-row">
+                   <span class="receipt-label">Service Type:</span>
+                   <span class="receipt-value">${order.itemType === 'hotel' ? 'Hotel Booking' : 'Car Rental'}</span>
+                 </div>
+                 <div class="receipt-row">
+                   <span class="receipt-label">Service Name:</span>
+                   <span class="receipt-value">${order.itemName}</span>
+                 </div>
+                 <div class="receipt-row">
+                   <span class="receipt-label">Travel Date:</span>
+                   <span class="receipt-value">${order.date}</span>
+                 </div>
+                 <div class="receipt-row">
+                   <span class="receipt-label">Number of People:</span>
+                   <span class="receipt-value">${order.people}</span>
+                 </div>
+               </div>
+               
+               <div class="receipt-section">
+                 <h3>Customer Information</h3>
+                 <div class="receipt-row">
+                   <span class="receipt-label">Customer Email:</span>
+                   <span class="receipt-value">${order.userId ? '<%= data.username %>' : 'N/A'}</span>
+                 </div>
+               </div>
+               
+               <div class="receipt-total">
+                 <div class="receipt-row">
+                   <span class="receipt-label">Total Amount:</span>
+                   <span class="receipt-value">PKR ${order.amount}</span>
+                 </div>
+               </div>
+               
+               <div class="receipt-actions">
+                 <button class="receipt-btn download-btn" onclick="downloadReceipt(${JSON.stringify(order).replace(/"/g, '&quot;')})">
+                   <i class="fas fa-download"></i> Download Receipt
+                 </button>
+                 <button class="receipt-btn close-receipt-btn" onclick="closeReceipt()">
+                   <i class="fas fa-times"></i> Close
+                 </button>
+               </div>
+             `;
+             
+             document.getElementById('receiptPopup').classList.add('show');
+           }
+           
+           function closeReceipt() {
+             document.getElementById('receiptPopup').classList.remove('show');
+           }
+           
+           function downloadReceipt(order) {
+             const { jsPDF } = window.jspdf;
+             const doc = new jsPDF();
+             
+             const bookingDate = new Date(order.createdAt).toLocaleDateString('en-US', {
+               year: 'numeric',
+               month: 'long',
+               day: 'numeric'
+             });
+             
+             // Set up colors
+             const primaryColor = [39, 123, 82]; // #277b52
+             const secondaryColor = [76, 175, 80]; // #4CAF50
+             const textColor = [51, 51, 51]; // #333
+             const lightTextColor = [102, 102, 102]; // #666
+             
+             // Header
+             doc.setFillColor(...primaryColor);
+             doc.rect(0, 0, 210, 40, 'F');
+             
+             doc.setTextColor(255, 255, 255);
+             doc.setFontSize(24);
+             doc.setFont('helvetica', 'bold');
+             doc.text('Smart Travel', 105, 20, { align: 'center' });
+             
+             doc.setFontSize(12);
+             doc.setFont('helvetica', 'normal');
+             doc.text('Your Journey Partner', 105, 30, { align: 'center' });
+             
+             // Receipt Title
+             doc.setTextColor(...textColor);
+             doc.setFontSize(18);
+             doc.setFont('helvetica', 'bold');
+             doc.text('BOOKING RECEIPT', 105, 55, { align: 'center' });
+             
+             // Booking Information Section
+             doc.setFontSize(14);
+             doc.setFont('helvetica', 'bold');
+             doc.text('Booking Information', 20, 75);
+             
+             doc.setFontSize(10);
+             doc.setFont('helvetica', 'normal');
+             doc.setTextColor(...lightTextColor);
+             doc.text('Booking ID:', 20, 85);
+             doc.setTextColor(...textColor);
+             doc.text(order.bookingId, 60, 85);
+             
+             doc.setTextColor(...lightTextColor);
+             doc.text('Booking Date:', 20, 95);
+             doc.setTextColor(...textColor);
+             doc.text(bookingDate, 60, 95);
+             
+             doc.setTextColor(...lightTextColor);
+             doc.text('Status:', 20, 105);
+             doc.setTextColor(...secondaryColor);
+             doc.setFont('helvetica', 'bold');
+             doc.text(order.status.toUpperCase(), 60, 105);
+             
+             // Service Details Section
+             doc.setTextColor(...textColor);
+             doc.setFontSize(14);
+             doc.setFont('helvetica', 'bold');
+             doc.text('Service Details', 20, 125);
+             
+             doc.setFontSize(10);
+             doc.setFont('helvetica', 'normal');
+             doc.setTextColor(...lightTextColor);
+             doc.text('Service Type:', 20, 135);
+             doc.setTextColor(...textColor);
+             doc.text(order.itemType === 'hotel' ? 'Hotel Booking' : 'Car Rental', 60, 135);
+             
+             doc.setTextColor(...lightTextColor);
+             doc.text('Service Name:', 20, 145);
+             doc.setTextColor(...textColor);
+             doc.text(order.itemName, 60, 145);
+             
+             doc.setTextColor(...lightTextColor);
+             doc.text('Travel Date:', 20, 155);
+             doc.setTextColor(...textColor);
+             doc.text(order.date, 60, 155);
+             
+             doc.setTextColor(...lightTextColor);
+             doc.text('Number of People:', 20, 165);
+             doc.setTextColor(...textColor);
+             doc.text(order.people.toString(), 60, 165);
+             
+             // Customer Information Section
+             doc.setFontSize(14);
+             doc.setFont('helvetica', 'bold');
+             doc.text('Customer Information', 20, 185);
+             
+             doc.setFontSize(10);
+             doc.setFont('helvetica', 'normal');
+             doc.setTextColor(...lightTextColor);
+             doc.text('Customer Email:', 20, 195);
+             doc.setTextColor(...textColor);
+             doc.text('<%= data.username %>', 60, 195);
+             
+             // Payment Summary Box
+             doc.setFillColor(248, 249, 250); // Light gray background
+             doc.rect(20, 210, 170, 30, 'F');
+             
+             doc.setDrawColor(...secondaryColor);
+             doc.setLineWidth(0.5);
+             doc.line(20, 210, 190, 210); // Top border
+             doc.line(20, 210, 20, 240); // Left border
+             
+             doc.setTextColor(...textColor);
+             doc.setFontSize(14);
+             doc.setFont('helvetica', 'bold');
+             doc.text('Payment Summary', 25, 220);
+             
+             doc.setFontSize(12);
+             doc.setTextColor(...lightTextColor);
+             doc.text('Total Amount:', 25, 230);
+             doc.setTextColor(...secondaryColor);
+             doc.setFont('helvetica', 'bold');
+             doc.text(`PKR ${order.amount}`, 70, 230);
+             
+             // Footer
+             doc.setFillColor(...primaryColor);
+             doc.rect(0, 270, 210, 30, 'F');
+             
+             doc.setTextColor(255, 255, 255);
+             doc.setFontSize(10);
+             doc.setFont('helvetica', 'normal');
+             doc.text('Thank you for choosing Smart Travel!', 105, 280, { align: 'center' });
+             doc.text('For support, contact us at support@smarttravel.com', 105, 287, { align: 'center' });
+             
+             // Add company logo/icon (optional)
+             doc.setFontSize(8);
+             doc.text('Generated on: ' + new Date().toLocaleString(), 105, 295, { align: 'center' });
+             
+             // Save the PDF
+             doc.save(`receipt-${order.bookingId}.pdf`);
+           }
+           
+           // Handle profile form submission
+           document.getElementById('profileForm').addEventListener('submit', function(e) {
+             e.preventDefault();
+             
+             const formData = new FormData(this);
+             const newPassword = formData.get('newPassword');
+             const confirmNewPassword = formData.get('confirmNewPassword');
+             
+             if (newPassword && newPassword !== confirmNewPassword) {
+               alert('New passwords do not match!');
+               return;
+             }
+             
+             // Submit form data to backend
+             fetch('/api/profile/update', {
+               method: 'POST',
+               headers: {
+                 'Content-Type': 'application/json',
+               },
+               body: JSON.stringify({
+                 username: formData.get('username'),
+                 newPassword: newPassword
+               })
+             })
+             .then(response => response.json())
+             .then(data => {
+               if (data.success) {
+                 alert('Profile updated successfully!');
+                 location.reload(); // Refresh to show updated username
+               } else {
+                 alert(data.error || 'Failed to update profile');
+               }
+             })
+             .catch(error => {
+               console.error('Error:', error);
+               alert('Failed to update profile');
+             });
+           });
+           
+           // Close popup when clicking outside
+           document.getElementById('profilePopup').addEventListener('click', function(e) {
+             if (e.target === this) {
+               toggleProfilePopup();
+             }
+           });
+           
+           // Close receipt popup when clicking outside
+           document.getElementById('receiptPopup').addEventListener('click', function(e) {
+             if (e.target === this) {
+               closeReceipt();
+             }
+           });
+         </script>
+         
+         
+          <% } %>   
+              
+            </div>
+          </div>
+        </div>
+      </nav>
+      <!-- Static Auth Modal (Login view by default) -->
+
+
+
+ 
+
+      <script src="/js/header.js"></script>
+</body>
+</html>
