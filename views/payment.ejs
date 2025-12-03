@@ -157,6 +157,10 @@
           <span class="summary-value"><%= hotel.location %></span>
         </div>
         <div class="summary-row">
+          <span class="summary-label">Room Type</span>
+          <span class="summary-value" id="summaryRoomType"><%= typeof roomType !== 'undefined' ? (roomType === 'double' ? 'Double Bed' : 'Single Bed') : 'Single Bed' %></span>
+        </div>
+        <div class="summary-row">
           <span class="summary-label">Date</span>
           <span class="summary-value" id="summaryDate">-</span>
         </div>
@@ -170,6 +174,7 @@
         </div>
       </div>
       <form id="paymentForm" class="payment-form">
+        <input type="hidden" id="roomType" name="roomType" value="<%= typeof roomType !== 'undefined' ? roomType : 'single' %>">
         <label for="date">Date</label>
         <input type="date" id="date" name="date" required>
         <label for="people">Number of People</label>
@@ -185,20 +190,33 @@
   </div>
   <script src="https://kit.fontawesome.com/7b2b2c7e3c.js" crossorigin="anonymous"></script>
   <script>
+    // Get roomType from query string
+    function getQueryParam(name) {
+      const url = new URL(window.location.href);
+      return url.searchParams.get(name);
+    }
+    // Set pricePerPerson and initial roomType from EJS
+    const singleBedPrice = Number('<%= (hotel.singleBed != null ? hotel.singleBed : hotel.price) %>');
+    const doubleBedPrice = Number('<%= (hotel.doubleBed != null ? hotel.doubleBed : hotel.price * 1.5) %>');
+    let roomType = getQueryParam('roomType') || "<%= typeof roomType !== 'undefined' ? roomType : 'single' %>";
+    document.getElementById('roomType').value = roomType;
+    document.getElementById('summaryRoomType').textContent = roomType === 'double' ? 'Double Bed' : 'Single Bed';
     const stripe = Stripe('<%= process.env.STRIPE_PUBLISHABLE_KEY %>');
     const form = document.getElementById('paymentForm');
     const errorMsg = document.getElementById('errorMsg');
     const summaryDate = document.getElementById('summaryDate');
     const summaryPeople = document.getElementById('summaryPeople');
     const summaryTotal = document.getElementById('summaryTotal');
-    const pricePerPerson = <%= hotel.price %>;
+    function getPrice(roomType) {
+      return roomType === 'double' ? doubleBedPrice : singleBedPrice;
+    }
     // Update summary on input
     document.getElementById('date').addEventListener('input', function() {
       summaryDate.textContent = this.value || '-';
     });
     document.getElementById('people').addEventListener('input', function() {
       summaryPeople.textContent = this.value;
-      summaryTotal.textContent = 'PKR ' + (this.value * pricePerPerson);
+      summaryTotal.textContent = 'PKR ' + Math.round(this.value * getPrice(roomType));
     });
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -206,11 +224,12 @@
       const hotelName = document.getElementById('hotelName').value;
       const date = document.getElementById('date').value;
       const people = document.getElementById('people').value;
+      const roomType = document.getElementById('roomType').value;
       try {
         const res = await fetch('/create-checkout-session', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ hotelName, date, people })
+          body: JSON.stringify({ hotelName, date, people, roomType })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Payment error');
@@ -223,7 +242,7 @@
     // Set initial summary
     summaryDate.textContent = document.getElementById('date').value || '-';
     summaryPeople.textContent = document.getElementById('people').value;
-    summaryTotal.textContent = 'PKR ' + (document.getElementById('people').value * pricePerPerson);
+    summaryTotal.textContent = 'PKR ' + Math.round(document.getElementById('people').value * getPrice(roomType));
   </script>
 </body>
 </html> 

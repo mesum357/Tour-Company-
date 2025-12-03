@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= hotel.name %> - Hotel Details</title>
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .hotel-image-fullwidth {
+            width: 100vw;
+            max-width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+            overflow: hidden;
+            background: #e9eef6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hotel-image-fullwidth .hotel-image {
+            width: 100vw;
+            max-width: 100vw;
+            height: 340px;
+            object-fit: cover;
+            display: block;
+            border-radius: 0;
+            box-shadow: 0 2px 12px #0001;
+        }
+        .hotel-details-wrapper {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 0 60px 0;
+        }
+        .hotel-details-card {
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 8px 32px rgba(52, 103, 222, 0.13), 0 1.5px 8px #3467de22;
+            max-width: 520px;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            padding: 0 0 32px 0;
+            margin-top: -60px;
+            position: relative;
+        }
+        .card-accent {
+            width: 100%;
+            height: 7px;
+            background: linear-gradient(90deg, #3467de 0%, #27ae60 100%);
+            border-radius: 22px 22px 0 0;
+            margin-bottom: 0.5rem;
+        }
+        .hotel-info-block {
+            width: 90%;
+            margin: 0 auto;
+            padding-top: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .hotel-title {
+            font-size: 2.1rem;
+            color: #22314a;
+            margin-bottom: 8px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+        .hotel-meta {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 12px;
+        }
+        .hotel-location {
+            color: #3467de;
+            font-size: 1.13rem;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 500;
+        }
+        .hotel-price {
+            color: #27ae60;
+            font-size: 1.18rem;
+            font-weight: 700;
+        }
+        .per-night {
+            color: #888;
+            font-size: 0.98rem;
+            font-weight: 400;
+        }
+        .divider {
+            width: 100%;
+            height: 1.5px;
+            background: linear-gradient(90deg, #e9eef6 0%, #3467de22 100%);
+            margin: 18px 0 18px 0;
+            border-radius: 2px;
+        }
+        .hotel-availability-block {
+            margin-bottom: 22px;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 1.08rem;
+            font-weight: 600;
+            border-radius: 16px;
+            padding: 6px 18px;
+            box-shadow: 0 2px 8px #0001;
+        }
+        .badge.available {
+            background: #eafaf1;
+            color: #27ae60;
+            border: 1.5px solid #b6e7c9;
+        }
+        .badge.not-available {
+            background: #fdecea;
+            color: #e74c3c;
+            border: 1.5px solid #f5c6cb;
+        }
+        .book-now-btn-details {
+            display: inline-block;
+            margin-top: 10px;
+            background: linear-gradient(90deg, #3467de 0%, #27ae60 100%);
+            color: #fff;
+            font-size: 1.13rem;
+            font-weight: 700;
+            padding: 12px 36px;
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 2px 8px #3467de22;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: background 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+        .book-now-btn-details:hover {
+            background: linear-gradient(90deg, #27ae60 0%, #3467de 100%);
+            color: #fff;
+            transform: translateY(-2px) scale(1.04);
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #3467de;
+            text-decoration: none;
+            font-size: 1.08rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: #22314a;
+            text-decoration: underline;
+        }
+        @media (max-width: 900px) {
+            .hotel-image-fullwidth .hotel-image {
+                height: 180px;
+            }
+            .hotel-details-card {
+                max-width: 98vw;
+                padding: 0 0 18px 0;
+                margin-top: -30px;
+            }
+            .hotel-info-block {
+                width: 98%;
+                padding-top: 14px;
+            }
+            .hotel-title {
+                font-size: 1.5rem;
+            }
+            .book-now-btn-details {
+                width: 100%;
+                padding: 12px 0;
+                font-size: 1.05rem;
+            }
+        }
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(34,49,74,0.18);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px #22314a22;
+            padding: 32px 24px 24px 24px;
+            max-width: 350px;
+            width: 95vw;
+            text-align: center;
+            position: relative;
+        }
+        .modal-content h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #22314a;
+            margin-bottom: 18px;
+        }
+        .modal-hotel-info {
+            font-size: 1.08rem;
+            color: #22314a;
+            margin-bottom: 18px;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+        .modal-proceed {
+            background: linear-gradient(90deg, #3467de 0%, #27ae60 100%);
+            color: #fff;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 22px;
+            font-size: 1.08rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .modal-proceed:hover {
+            background: linear-gradient(90deg, #27ae60 0%, #3467de 100%);
+        }
+        .modal-cancel {
+            background: #e9eef6;
+            color: #22314a;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 22px;
+            font-size: 1.08rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .modal-cancel:hover {
+            background: #f4f7fb;
+        }
+        .bed-type-select {
+            width: 200px;
+            height: 34px;
+            border-radius: 9px;
+            padding-left: 10px;
+            border: 1.5px solid #3467de;
+            background: #f7fafd;
+            font-size: 1em;
+            color: #22314a;
+            font-weight: 500;
+            transition: border 0.2s, box-shadow 0.2s;
+            outline: none;
+            margin-top: 4px;
+        }
+        .bed-type-select:focus {
+            border: 2px solid #277b52de;
+            box-shadow: 0 0 0 2px #3467de33;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+    <%- include('partials/header') %>
+    <div class="hotel-image-fullwidth">
+        <% if (hotel.image) { %>
+            <img src="<%= hotel.image.startsWith('http') ? hotel.image : '/images/' + hotel.image %>" alt="<%= hotel.name %>" class="hotel-image" />
+        <% } %>
+    </div>
+    <div class="hotel-details-wrapper">
+        <div class="hotel-details-card">
+            <div class="card-accent"></div>
+            <div class="hotel-info-block">
+                <h1 class="hotel-title"><%= hotel.name %></h1>
+                <% 
+                  var singleSelected = (hotel.singleBedAvailable !== false) ? 'selected' : '';
+                  var singleDisabled = (hotel.singleBedAvailable === false) ? 'disabled' : '';
+                  var doubleSelected = (hotel.singleBedAvailable === false && hotel.doubleBedAvailable !== false) ? 'selected' : '';
+                  var doubleDisabled = (hotel.doubleBedAvailable === false) ? 'disabled' : '';
+                  var initialPrice = (singleSelected === 'selected') ? (hotel.singleBed || hotel.price) : (hotel.doubleBed || (hotel.price * 1.5));
+                %>
+                <div class="hotel-meta">
+                    <span class="hotel-location"><i class="fa fa-map-marker-alt"></i> <%= hotel.location %></span>
+                    <span class="hotel-price" id="displayedPrice">Rs <%= initialPrice %> <span class="per-night">/ night</span></span>
+                </div>
+                <div class="divider"></div>
+                <div class="hotel-availability-block" id="availabilityBlock">
+                    <span id="availabilityBadge" class="badge"><i class="fa"></i></span>
+                </div>
+                <% 
+                  var singleSelected = (hotel.singleBedAvailable !== false) ? 'selected' : '';
+                  var singleDisabled = (hotel.singleBedAvailable === false) ? 'disabled' : '';
+                  var doubleSelected = (hotel.singleBedAvailable === false && hotel.doubleBedAvailable !== false) ? 'selected' : '';
+                  var doubleDisabled = (hotel.doubleBedAvailable === false) ? 'disabled' : '';
+                %>
+                <div style="margin-bottom:12px;">
+                  <label for="roomTypeSelect" style="font-weight:600;">Room Type:</label>
+                  <select id="roomTypeSelect" class="bed-type-select" >
+                    <option value="single" <%= singleSelected %> <%= singleDisabled %>>Single Bed<%= hotel.singleBedAvailable === false ? ' (Not Available)' : '' %></option>
+                    <option value="double" <%= doubleSelected %> <%= doubleDisabled %>>Double Bed<%= hotel.doubleBedAvailable === false ? ' (Not Available)' : '' %></option>
+                  </select>
+                </div>
+                <% if (hotel.roomsAvailable) { %>
+                    <button class="book-now-btn-details" id="openModalBtn">Book Now</button>
+                <% } %>
+                <a href="/hotels" class="back-link">&larr; Back to Hotels List</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="bookingModal" class="modal-overlay" style="display:none;">
+        <div class="modal-content">
+            <h2>Confirm Your Booking</h2>
+            <div class="modal-hotel-info">
+                <strong><%= hotel.name %></strong><br>
+                <span><i class="fa fa-map-marker-alt"></i> <%= hotel.location %></span><br>
+                <span id="modalPrice">Rs <%= hotel.singleBed || hotel.price %> / night</span><br>
+                <span id="modalRoomTypeInfo">Room Type: Single Bed</span>
+            </div>
+            <div class="modal-actions">
+                <button id="proceedPaymentBtn" class="modal-proceed">Proceed to Payment</button>
+                <button id="closeModalBtn" class="modal-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script>
+    // Ensure these are numbers and declared at the top level
+    var singleBedPrice = Number('<%= (hotel.singleBed != null ? hotel.singleBed : hotel.price) %>');
+    var doubleBedPrice = Number('<%= (hotel.doubleBed != null ? hotel.doubleBed : hotel.price * 1.5) %>');
+    var singleBedAvailable = <%- JSON.stringify(hotel.singleBedAvailable !== false) %>;
+    var doubleBedAvailable = <%- JSON.stringify(hotel.doubleBedAvailable !== false) %>;
+    document.addEventListener('DOMContentLoaded', function() {
+        var openModalBtn = document.getElementById('openModalBtn');
+        var modal = document.getElementById('bookingModal');
+        var closeModalBtn = document.getElementById('closeModalBtn');
+        var proceedPaymentBtn = document.getElementById('proceedPaymentBtn');
+        var roomTypeSelect = document.getElementById('roomTypeSelect');
+        var modalRoomTypeInfo = document.getElementById('modalRoomTypeInfo');
+        var displayedPrice = document.getElementById('displayedPrice');
+        var modalPrice = document.getElementById('modalPrice');
+        var selectedRoomType = roomTypeSelect ? roomTypeSelect.value : 'single';
+        var bookNowBtn = document.getElementById('openModalBtn');
+        var availabilityBadge = document.getElementById('availabilityBadge');
+
+        function updateAvailabilityBadge() {
+            if ((selectedRoomType === 'single' && singleBedAvailable) || (selectedRoomType === 'double' && doubleBedAvailable)) {
+                availabilityBadge.className = 'badge available';
+                availabilityBadge.innerHTML = '<i class="fa fa-check-circle"></i> Rooms Available';
+            } else {
+                availabilityBadge.className = 'badge not-available';
+                availabilityBadge.innerHTML = '<i class="fa fa-times-circle"></i> Not Available';
+            }
+        }
+
+        function updateBookNowState() {
+            if ((selectedRoomType === 'single' && !singleBedAvailable) || (selectedRoomType === 'double' && !doubleBedAvailable)) {
+                bookNowBtn.textContent = 'Not Available';
+                bookNowBtn.disabled = true;
+                bookNowBtn.style.opacity = 0.6;
+                bookNowBtn.style.cursor = 'not-allowed';
+            } else {
+                bookNowBtn.textContent = 'Book Now';
+                bookNowBtn.disabled = false;
+                bookNowBtn.style.opacity = 1;
+                bookNowBtn.style.cursor = 'pointer';
+            }
+        }
+
+        if (roomTypeSelect) {
+            roomTypeSelect.addEventListener('change', function() {
+                selectedRoomType = roomTypeSelect.value;
+                if (modalRoomTypeInfo) {
+                    modalRoomTypeInfo.textContent = 'Room Type: ' + (selectedRoomType === 'single' ? 'Single Bed' : 'Double Bed');
+                }
+                if (displayedPrice) {
+                    if (selectedRoomType === 'single') {
+                        displayedPrice.innerHTML = 'Rs ' + singleBedPrice + ' <span class="per-night">/ night</span>';
+                    } else {
+                        displayedPrice.innerHTML = 'Rs ' + doubleBedPrice + ' <span class="per-night">/ night</span>';
+                    }
+                }
+                updateAvailabilityBadge();
+                updateBookNowState();
+            });
+        }
+        updateAvailabilityBadge();
+        updateBookNowState();
+        if (openModalBtn) {
+            openModalBtn.addEventListener('click', function(e) {
+                if ((selectedRoomType === 'single' && !singleBedAvailable) || (selectedRoomType === 'double' && !doubleBedAvailable)) {
+                    e.preventDefault();
+                    return;
+                }
+                if (modalRoomTypeInfo) {
+                    modalRoomTypeInfo.textContent = 'Room Type: ' + (roomTypeSelect.value === 'single' ? 'Single Bed' : 'Double Bed');
+                }
+                if (modalPrice) {
+                    if (roomTypeSelect.value === 'single') {
+                        modalPrice.textContent = 'Rs ' + singleBedPrice + ' / night';
+                    } else {
+                        modalPrice.textContent = 'Rs ' + doubleBedPrice + ' / night';
+                    }
+                }
+                modal.style.display = 'flex';
+            });
+        }
+        if (closeModalBtn) {
+            closeModalBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+        }
+        if (proceedPaymentBtn) {
+            proceedPaymentBtn.addEventListener('click', function() {
+                if ((selectedRoomType === 'single' && !singleBedAvailable) || (selectedRoomType === 'double' && !doubleBedAvailable)) {
+                    return;
+                }
+                var roomType = roomTypeSelect ? roomTypeSelect.value : 'single';
+                window.location.href = '/hotel/<%= encodeURIComponent(hotel.name) %>/payment?roomType=' + encodeURIComponent(roomType);
+            });
+        }
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        };
+    });
+    </script>
+</body>
+</html> 

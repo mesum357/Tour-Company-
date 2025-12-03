@@ -386,7 +386,11 @@
                   <i class="fa-regular fa-star"></i>
                 </div>
                 <p id="set-carprice">PKR <%= car.price %> per/person</p>
-                <a href="/car/<%= encodeURIComponent(car.name) %>/payment" class="book-now-btn">Book Now</a>
+                <% if (car.carAvailable === false) { %>
+                  <a class="book-now-btn disabled" style="pointer-events:none;opacity:0.6;cursor:not-allowed;">Not Available</a>
+                <% } else { %>
+                  <a href="/car/<%= encodeURIComponent(car.name) %>/payment" class="book-now-btn">Book Now</a>
+                <% } %>
               </div>
             </div>
           <% }); %>
@@ -438,7 +442,11 @@
                   <i class="fa-regular fa-star"></i>
                 </div>
                 <p id="set-carprice">PKR <%= car.price %> per/person</p>
-                <a href="/car/<%= encodeURIComponent(car.name) %>/payment" class="book-now-btn">Book Now</a>
+                <% if (car.carAvailable === false) { %>
+                  <a class="book-now-btn disabled" style="pointer-events:none;opacity:0.6;cursor:not-allowed;">Not Available</a>
+                <% } else { %>
+                  <a href="/car/<%= encodeURIComponent(car.name) %>/payment" class="book-now-btn">Book Now</a>
+                <% } %>
               </div>
             </div>
           <% }); %>
@@ -489,7 +497,11 @@
                   <i class="fa-regular fa-star"></i>
                 </div>
                 <p id="set-carprice">PKR <%= car.price %> per/person</p>
-                <a href="/car/<%= encodeURIComponent(car.name) %>/payment" class="book-now-btn">Book Now</a>
+                <% if (car.carAvailable === false) { %>
+                  <a class="book-now-btn disabled" style="pointer-events:none;opacity:0.6;cursor:not-allowed;">Not Available</a>
+                <% } else { %>
+                  <a href="/car/<%= encodeURIComponent(car.name) %>/payment" class="book-now-btn">Book Now</a>
+                <% } %>
               </div>
             </div>
           <% }); %>
@@ -540,7 +552,11 @@
                   <i class="fa-regular fa-star"></i>
                 </div>
                 <p id="set-carprice">PKR <%= car.price %> per/person</p>
-                <a href="/car/<%= encodeURIComponent(car.name) %>/payment" class="book-now-btn">Book Now</a>
+                <% if (car.carAvailable === false) { %>
+                  <a class="book-now-btn disabled" style="pointer-events:none;opacity:0.6;cursor:not-allowed;">Not Available</a>
+                <% } else { %>
+                  <a href="/car/<%= encodeURIComponent(car.name) %>/payment" class="book-now-btn">Book Now</a>
+                <% } %>
               </div>
             </div>
           <% }); %>

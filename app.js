@@ -14,6 +14,8 @@ const passport = require('passport');
 const findOrCreate = require('mongoose-findorcreate');
 const passportLocalMongoose = require('passport-local-mongoose');
 const mongoose = require('mongoose');
+const nodemailer = require('nodemailer');
+const crypto = require('crypto');
 
 // mongodb+srv://mesum357:pDliM118811@cluster0.h3knh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
@@ -23,8 +25,19 @@ console.log('Stripe key:', process.env.STRIPE_SECRET_KEY);
 const Stripe = require('stripe');
 const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
 
+// Email setup
+const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS
+  },
+  tls: {
+    rejectUnauthorized: false
+  }
+});
 
-
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'massux357@gmail.com';
 
 app.use(express.json());
 
@@ -81,7 +94,12 @@ const userSchema = new mongoose.Schema({
     createdAt: {
         type: Date,
         default: Date.now
-    }
+    },
+    verified: {
+        type: Boolean,
+        default: false
+    },
+    verificationToken: String
 });
 
 userSchema.plugin(passportLocalMongoose);
@@ -173,22 +191,20 @@ app.get('/register', function(req, res) {
 });
 
 app.post("/register", function(req, res) {
-    const { username, password, confirmPassword } = req.body;
-    
+    const { username, password, confirmPassword, email } = req.body;
     // Validation
     if (!username || !password || !confirmPassword) {
         return res.redirect('/register?error=All fields are required');
     }
-    
     if (password !== confirmPassword) {
         return res.redirect('/register?error=Passwords do not match');
     }
-    
     if (password.length < 6) {
         return res.redirect('/register?error=Password must be at least 6 characters long');
     }
-    
-    User.register({ username: username }, password, function(err, user) {
+    // Generate verification token
+    const verificationToken = crypto.randomBytes(32).toString('hex');
+    User.register({ username: username, email: email, verified: false, verificationToken }, password, async function(err, user) {
         if (err) {
             console.error(err);
             let errorMessage = 'Registration failed';
@@ -197,14 +213,38 @@ app.post("/register", function(req, res) {
             }
             return res.redirect(`/register?error=${encodeURIComponent(errorMessage)}`);
         }
-        req.login(user, function(err) {
-            if (err) {
-                console.error(err);
-                return res.redirect('/register?error=Login failed after registration');
-            }
-            res.redirect('/?success=Account created successfully');
+        // Send verification email
+        const verifyUrl = `${req.protocol}://${req.get('host')}/verify-email?token=${verificationToken}`;
+        await transporter.sendMail({
+            from: process.env.EMAIL_USER,
+            to: user.username,
+            subject: 'Verify your email for Smart Travel',
+            html: `<h2>Welcome, ${user.username}!</h2><p>Please verify your email by clicking the link below:</p><p><a href="${verifyUrl}">${verifyUrl}</a></p>`
         });
+        // Send notification to admin
+        await transporter.sendMail({
+            from: process.env.EMAIL_USER,
+            to: ADMIN_EMAIL,
+            subject: 'New User Registration',
+            html: `<p>User <b>${user.username}</b> just registered with email: <b>${user.email || 'N/A'}</b></p>`
+        });
+        res.redirect('/login?success=Registration successful! Please check your email to verify your account.');
     });
+});
+
+app.get('/verify-email', async (req, res) => {
+    const { token } = req.query;
+    if (!token) {
+        return res.redirect('/login?error=Invalid or missing verification token.');
+    }
+    const user = await User.findOne({ verificationToken: token });
+    if (!user) {
+        return res.redirect('/login?error=Invalid or expired verification token.');
+    }
+    user.verified = true;
+    user.verificationToken = undefined;
+    await user.save();
+    res.redirect('/login?success=Email verified! You can now log in.');
 });
 
 app.post("/login", function(req, res, next) {
@@ -214,6 +254,9 @@ app.post("/login", function(req, res, next) {
         }
         if (!user) {
             return res.redirect('/login?error=Invalid email or password');
+        }
+        if (!user.verified) {
+            return res.redirect('/login?error=Please verify your email before logging in.');
         }
         req.logIn(user, function(err) {
             if (err) {
@@ -300,7 +343,7 @@ app.get("/shareRide", function(req, res) {
 });
 
 // Route to render the chat page for a channel
-app.get('/channel/:name', function(req, res) {
+app.get('/channel/:name', ensureAuthenticated, function(req, res) {
     const channelName = req.params.name;
     if (!channelName) return res.redirect('/shareRide');
     res.render('channel', { channelName, user: req.user });
@@ -397,7 +440,7 @@ app.get('/car/:carName/payment', ensureAuthenticated, async function(req, res) {
 
 // Update Stripe Checkout session route to handle both hotels and cars
 app.post('/create-checkout-session', ensureAuthenticated, async (req, res) => {
-  const { hotelName, date, people } = req.body;
+  const { hotelName, date, people, roomType } = req.body;
   let item = await Hotel.findOne({ name: hotelName });
   let isCar = false;
   if (!item) {
@@ -405,6 +448,19 @@ app.post('/create-checkout-session', ensureAuthenticated, async (req, res) => {
     isCar = !!item;
   }
   if (!item) return res.status(400).json({ error: 'Hotel or car not found' });
+  // Prevent payment if car is unavailable
+  if (isCar && item.carAvailable === false) {
+    return res.status(400).json({ error: 'This car is currently unavailable for booking.' });
+  }
+  // Determine correct price for hotel room type
+  let unitPrice = item.price;
+  if (!isCar && roomType) {
+    if (roomType === 'single') {
+      unitPrice = item.singleBed != null ? item.singleBed : item.price;
+    } else if (roomType === 'double') {
+      unitPrice = item.doubleBed != null ? item.doubleBed : (item.price * 1.5);
+    }
+  }
   try {
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
@@ -415,12 +471,12 @@ app.post('/create-checkout-session', ensureAuthenticated, async (req, res) => {
             name: item.name + (isCar ? ' - Car Rental' : ' - ' + (item.location || '')),
             description: `Date: ${date}, People: ${people}`
           },
-          unit_amount: item.price * 100,
+          unit_amount: unitPrice * 100,
         },
         quantity: people,
       }],
       mode: 'payment',
-      success_url: req.protocol + '://' + req.get('host') + '/payment-success?amount=' + (item.price * people),
+      success_url: req.protocol + '://' + req.get('host') + '/payment-success?amount=' + (unitPrice * people),
       cancel_url: req.protocol + '://' + req.get('host') + '/payment-cancel',
     });
     
@@ -428,7 +484,7 @@ app.post('/create-checkout-session', ensureAuthenticated, async (req, res) => {
     req.session.pendingOrder = {
       itemName: item.name,
       itemType: isCar ? 'car' : 'hotel',
-      amount: item.price * people,
+      amount: unitPrice * people,
       date: date,
       people: people
     };
@@ -456,10 +512,37 @@ app.get('/payment-success', async (req, res) => {
         amount,
         date,
         people,
-        bookingId
+        bookingId,
+        userEmail: req.user.email || ''
       });
       
       await order.save();
+      
+      // Send booking confirmation email to user
+      if (req.user && req.user.email) {
+        await transporter.sendMail({
+          from: process.env.EMAIL_USER,
+          to: req.user.email,
+          subject: 'Booking Confirmation',
+          html: `<h2>Thank you for your booking!</h2><p>Your booking for <b>${order.itemName}</b> (${order.itemType}) is confirmed.<br>Booking ID: <b>${order.bookingId}</b></p>`
+        });
+      }
+      // Fetch availability status
+      let availabilityText = '';
+      if (itemType === 'hotel') {
+        const hotel = await Hotel.findOne({ name: itemName });
+        availabilityText = hotel && hotel.roomsAvailable ? 'Available' : 'Not Available';
+      } else if (itemType === 'car') {
+        const car = await Car.findOne({ name: itemName });
+        availabilityText = car && car.carAvailable ? 'Available' : 'Not Available';
+      }
+      // Send notification to admin
+      await transporter.sendMail({
+        from: process.env.EMAIL_USER,
+        to: ADMIN_EMAIL,
+        subject: 'New Booking',
+        html: `<p>User <b>${req.user.username}</b> booked <b>${order.itemName}</b> (${order.itemType})<br>Booking ID: <b>${order.bookingId}</b><br>Availability: <b>${availabilityText}</b></p>`
+      });
       
       // Clear pending order from session
       delete req.session.pendingOrder;
@@ -499,7 +582,12 @@ const hotelSchema = new mongoose.Schema({
   price: { type: Number, required: true },
   image: { type: String },
   category: { type: String, enum: ['recommended', 'fivestar', 'popular'], required: true },
-  createdAt: { type: Date, default: Date.now }
+  roomsAvailable: { type: Boolean, default: true },
+  createdAt: { type: Date, default: Date.now },
+  singleBed: { type: Number },
+  doubleBed: { type: Number },
+  singleBedAvailable: { type: Boolean, default: true },
+  doubleBedAvailable: { type: Boolean, default: true }
 });
 const Hotel = mongoose.model('Hotel', hotelSchema);
 
@@ -516,14 +604,24 @@ app.get('/api/hotels', async (req, res) => {
 // API: Add a new hotel
 app.post('/api/hotels', async (req, res) => {
   try {
-    const { name, location, price, image, category } = req.body;
+    const { name, location, price, image, category, singleBed, doubleBed, singleBedAvailable, doubleBedAvailable } = req.body;
     if (!name || !location || !price || !category) {
       return res.status(400).json({ error: 'Name, location, price, and category are required.' });
     }
     // Prevent duplicate hotel names (case-insensitive)
     const exists = await Hotel.findOne({ name: { $regex: `^${name}$`, $options: 'i' } });
     if (exists) return res.status(409).json({ error: 'Hotel already exists.' });
-    const newHotel = new Hotel({ name, location, price: Number(price), image: image || "Rectangle 29.png", category });
+    const newHotel = new Hotel({
+      name,
+      location,
+      price: Number(price),
+      image: image || "Rectangle 29.png",
+      category,
+      singleBed: singleBed ? Number(singleBed) : undefined,
+      doubleBed: doubleBed ? Number(doubleBed) : undefined,
+      singleBedAvailable: typeof singleBedAvailable === 'boolean' ? singleBedAvailable : true,
+      doubleBedAvailable: typeof doubleBedAvailable === 'boolean' ? doubleBedAvailable : true
+    });
     await newHotel.save();
     res.status(201).json(newHotel);
   } catch (err) {
@@ -551,6 +649,7 @@ const carSchema = new mongoose.Schema({
   price: { type: Number, required: true },
   image: { type: String }, // filename in /public/images/ or URL
   category: { type: String, enum: ['recommended', 'fivestar', 'popular', 'luxury'], required: true },
+  carAvailable: { type: Boolean, default: true },
   createdAt: { type: Date, default: Date.now }
 });
 const Car = mongoose.model('Car', carSchema);
@@ -594,6 +693,27 @@ app.delete('/api/cars/:name', async (req, res) => {
     res.json({ removed });
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete car' });
+  }
+});
+
+// Update car availability by name
+app.post('/api/cars/:name/availability', async (req, res) => {
+  try {
+    const { available } = req.body;
+    if (typeof available !== 'boolean') {
+      return res.status(400).json({ error: 'available must be a boolean' });
+    }
+    const car = await Car.findOneAndUpdate(
+      { name: { $regex: `^${req.params.name}$`, $options: 'i' } },
+      { carAvailable: available },
+      { new: true }
+    );
+    if (!car) {
+      return res.status(404).json({ error: 'Car not found.' });
+    }
+    res.json({ car });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to update car availability' });
   }
 });
 
@@ -698,7 +818,8 @@ const orderSchema = new mongoose.Schema({
   people: { type: Number, required: true },
   status: { type: String, enum: ['confirmed', 'cancelled', 'completed'], default: 'confirmed' },
   bookingId: { type: String, required: true, unique: true },
-  createdAt: { type: Date, default: Date.now }
+  createdAt: { type: Date, default: Date.now },
+  userEmail: { type: String }
 });
 const Order = mongoose.model('Order', orderSchema);
 
@@ -765,13 +886,67 @@ app.post('/api/orders', ensureAuthenticated, async (req, res) => {
       amount,
       date,
       people,
-      bookingId
+      bookingId,
+      userEmail: req.user.email || ''
     });
     
     await order.save();
+    // Send booking confirmation email to user
+    if (req.user && req.user.email) {
+      await transporter.sendMail({
+        from: process.env.EMAIL_USER,
+        to: req.user.email,
+        subject: 'Booking Confirmation',
+        html: `<h2>Thank you for your booking!</h2><p>Your booking for <b>${order.itemName}</b> (${order.itemType}) is confirmed.<br>Booking ID: <b>${order.bookingId}</b></p>`
+      });
+    }
+    // Send notification to admin
+    await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      to: ADMIN_EMAIL,
+      subject: 'New Booking',
+      html: `<p>User <b>${req.user.username}</b> booked <b>${order.itemName}</b> (${order.itemType})<br>Booking ID: <b>${order.bookingId}</b></p>`
+    });
     res.status(201).json({ success: true, order });
   } catch (err) {
     console.error('Create order error:', err);
     res.status(500).json({ error: 'Failed to create order' });
   }
+});
+
+// Hotel details route
+app.get('/hotels/:id', async (req, res) => {
+  try {
+    const hotel = await Hotel.findById(req.params.id);
+    if (!hotel) {
+      return res.status(404).send('Hotel not found');
+    }
+    res.render('hotelsFile', {
+      hotel,
+      value: req.isAuthenticated() ? 1 : 0,
+      data: req.user
+    });
+  } catch (err) {
+    res.status(500).send('Error loading hotel details');
+  }
+});
+
+// Update hotel room availability by name
+app.post('/api/hotels/:name/availability', async (req, res) => {
+  try {
+    const { available } = req.body;
+    if (typeof available !== 'boolean') {
+      return res.status(400).json({ error: 'available must be a boolean' });
+    }
+    const hotel = await Hotel.findOneAndUpdate(
+      { name: { $regex: `^${req.params.name}$`, $options: 'i' } },
+      { roomsAvailable: available },
+      { new: true }
+    );
+    if (!hotel) return res.status(404).json({ error: 'Hotel not found' });
+    res.json({ success: true, hotel });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to update availability' });
+  }
+  
 });

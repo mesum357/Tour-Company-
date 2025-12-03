@@ -50,7 +50,7 @@
     }
     .allhotelsherocenter{
       width: 75%;
-      height: 18vh;
+      padding: 10px;
       display: flex;
       align-items: center;
       background-color: transparent;
@@ -358,6 +358,16 @@
             <input type="number" name="guests" placeholder="5 person" value="<%= typeof search !== 'undefined' && search.guests ? search.guests : '' %>" />
           </div>
         </div>
+        <div class="allhotelsherobox1">
+          <div class="allhotelsherobox1text">Room Type</div>
+          <div class="allhotelsherobox1select">
+            <select name="roomType" style="width:200px;height:34px;border-radius:9px;padding-left:10px;">
+              <option value="" <%= typeof search !== 'undefined' && !search.roomType ? 'selected' : '' %>>Select Room Type</option>
+              <option value="single" <%= typeof search !== 'undefined' && search.roomType === 'single' ? 'selected' : '' %>>Single Bed</option>
+              <option value="double" <%= typeof search !== 'undefined' && search.roomType === 'double' ? 'selected' : '' %>>Double Bed</option>
+            </select>
+          </div>
+        </div>
         <div class="allhotelsherobox1button">
           <button type="submit">Search</button>
         </div>
@@ -386,7 +396,11 @@
                 <img id="set-carimage" src="<%= hotel.image && hotel.image.startsWith('http') ? hotel.image : 'images/' + hotel.image %>" alt="<%= hotel.location %>" onerror="this.onerror=null;this.src='images/Rectangle 29.png';" />
               </div>
               <div class="portfolio-info">
-                <h2 id="set-firstcarname"><%= hotel.name %></h2>
+                <h2 id="set-firstcarname">
+                  <a href="/hotels/<%= hotel._id %>" style="color:inherit;text-decoration:underline;cursor:pointer;">
+                    <%= hotel.name %>
+                  </a>
+                </h2>
                 <p id="set-firstcarfacilities"><%= hotel.location %></p>
                 <div class="firstcarcard-rating">
                   <i class="fa-solid fa-star"></i>
@@ -396,7 +410,11 @@
                   <i class="fa-regular fa-star"></i>
                 </div>
                 <p id="set-firstcarpricelast">PKR <%= hotel.price %> per/person</p>
-                <a href="/hotel/<%= encodeURIComponent(hotel.name) %>/payment" class="book-now-btn">Book Now</a>
+                <% if (hotel.roomsAvailable === false) { %>
+                  <a class="book-now-btn disabled" style="pointer-events:none;opacity:0.6;cursor:not-allowed;">Not Available</a>
+                <% } else { %>
+                  <a href="/hotels/<%= hotel._id %>" class="book-now-btn">Book Now</a>
+                <% } %>
               </div>
             </div>
           <% }); %>
@@ -428,7 +446,11 @@
                 <img id="set-carimage" src="<%= hotel.image && hotel.image.startsWith('http') ? hotel.image : 'images/' + hotel.image %>" alt="<%= hotel.location %>" onerror="this.onerror=null;this.src='images/Rectangle 29.png';" />
               </div>
               <div class="portfolio-info">
-                <h2 id="set-carname"><%= hotel.name %></h2>
+                <h2 id="set-carname">
+                  <a href="/hotels/<%= hotel._id %>" style="color:inherit;text-decoration:underline;cursor:pointer;">
+                    <%= hotel.name %>
+                  </a>
+                </h2>
                 <p id="set-carfacilities"><%= hotel.location %></p>
                 <div class="carcard-rating">
                   <i class="fa-solid fa-star"></i>
@@ -438,7 +460,11 @@
                   <i class="fa-solid fa-star"></i>
                 </div>
                 <p id="set-carprice">PKR <%= hotel.price %> per/person</p>
-                <a href="/hotel/<%= encodeURIComponent(hotel.name) %>/payment" class="book-now-btn">Book Now</a>
+                <% if (hotel.roomsAvailable === false) { %>
+                  <a class="book-now-btn disabled" style="pointer-events:none;opacity:0.6;cursor:not-allowed;">Not Available</a>
+                <% } else { %>
+                  <a href="/hotels/<%= hotel._id %>" class="book-now-btn">Book Now</a>
+                <% } %>
               </div>
             </div>
           <% }); %>
@@ -470,7 +496,11 @@
                 <img id="set-carimage" src="<%= hotel.image && hotel.image.startsWith('http') ? hotel.image : 'images/' + hotel.image %>" alt="<%= hotel.location %>" onerror="this.onerror=null;this.src='images/Rectangle 29.png';" />
               </div>
               <div class="portfolio-info">
-                <h2 id="set-carname"><%= hotel.name %></h2>
+                <h2 id="set-carname">
+                  <a href="/hotels/<%= hotel._id %>" style="color:inherit;text-decoration:underline;cursor:pointer;">
+                    <%= hotel.name %>
+                  </a>
+                </h2>
                 <p id="set-carfacilities"><%= hotel.location %></p>
                 <div class="carcard-rating">
                   <i class="fa-solid fa-star"></i>
@@ -480,7 +510,11 @@
                   <i class="fa-regular fa-star"></i>
                 </div>
                 <p id="set-carprice">PKR <%= hotel.price %> per/person</p>
-                <a href="/hotel/<%= encodeURIComponent(hotel.name) %>/payment" class="book-now-btn">Book Now</a>
+                <% if (hotel.roomsAvailable === false) { %>
+                  <a class="book-now-btn disabled" style="pointer-events:none;opacity:0.6;cursor:not-allowed;">Not Available</a>
+                <% } else { %>
+                  <a href="/hotels/<%= hotel._id %>" class="book-now-btn">Book Now</a>
+                <% } %>
               </div>
             </div>
           <% }); %>
